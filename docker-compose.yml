@@ -1,35 +1,9 @@
-# Локальный запуск: docker compose up --build (подробности — PROJECT.md, раздел 10).
-# Пароль БД берётся из файла .env, который не коммитится (образец — .env.example).
+# Runnable API with example responses and public Swagger/OpenAPI.
 
 services:
-  db:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: dymsher
-      POSTGRES_USER: dymsher
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-    volumes:
-      - db-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dymsher -d dymsher"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-    # порт БД наружу не публикуется: к базе обращается только приложение
-
   app:
     build: .
     environment:
-      # профиль задаётся в .env; без него включены безопасные настройки по умолчанию (SR-DS-05)
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default}
-      DB_URL: jdbc:postgresql://db:5432/dymsher
-      DB_USER: dymsher
-      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     ports:
       - "127.0.0.1:8080:8080"
-    depends_on:
-      db:
-        condition: service_healthy
-
-volumes:
-  db-data:

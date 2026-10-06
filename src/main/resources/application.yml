@@ -1,23 +1,13 @@
-# Настройки по умолчанию безопасны для рабочего окружения (SR-DS-05):
-# наружу открыт только /actuator/health без подробностей, описание API выключено, стек-трейсы не возвращаются.
-# Учебные данные и Swagger UI включаются профилем dev (application-dev.yml).
+# Runnable API with example responses. PostgreSQL is optional through the db profile.
 
 spring:
   application:
     name: dymsher
-  datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/dymsher}
-    username: ${DB_USER:dymsher}
-    # Пароль задаётся только через окружение: без DB_PASSWORD приложение не запустится
-    password: ${DB_PASSWORD}
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
   sql:
     init:
-      mode: always
-      schema-locations: classpath:schema.sql
-  jpa:
-    open-in-view: false
-    hibernate:
-      ddl-auto: validate
+      mode: never
   jackson:
     deserialization:
       # Запрос с полем, которого нет в DTO операции, отклоняется с 400 (D-04, SR-DS-17)
@@ -39,6 +29,6 @@ management:
 
 springdoc:
   api-docs:
-    enabled: false
+    enabled: true
   swagger-ui:
-    enabled: false
+    enabled: true

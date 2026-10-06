@@ -1,13 +1,6 @@
-# Профиль локальной разработки: учебные данные и Swagger UI для ручного прохождения сценариев.
-# В рабочем окружении этот профиль не включается (SR-DS-05).
+# Optional development seed data when combined with the db profile.
 
 spring:
   sql:
     init:
       data-locations: classpath:demo-data.sql
-
-springdoc:
-  api-docs:
-    enabled: true
-  swagger-ui:
-    enabled: true
