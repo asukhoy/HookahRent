@@ -1,0 +1,44 @@
+# Настройки по умолчанию безопасны для рабочего окружения (SR-DS-05):
+# наружу открыт только /actuator/health без подробностей, описание API выключено, стек-трейсы не возвращаются.
+# Учебные данные и Swagger UI включаются профилем dev (application-dev.yml).
+
+spring:
+  application:
+    name: dymsher
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dymsher}
+    username: ${DB_USER:dymsher}
+    # Пароль задаётся только через окружение: без DB_PASSWORD приложение не запустится
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      # Запрос с полем, которого нет в DTO операции, отклоняется с 400 (D-04, SR-DS-17)
+      fail-on-unknown-properties: true
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
