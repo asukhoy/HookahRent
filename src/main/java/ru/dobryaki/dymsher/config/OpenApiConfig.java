@@ -12,7 +12,7 @@ public class OpenApiConfig {
     @Bean
     OpenAPI openApi() {
         return new OpenAPI().info(new Info().title("ДымШер API").version("0.1.0-SNAPSHOT")
-                .description("Runnable service with example responses for accounts, public catalog, rentals and partner operations. All lifecycle responses are independent fixed snapshots; no changes are stored. "
+                .description("Runnable service with example responses for accounts, public catalog, rentals, partner operations and network administration. Lifecycle and administrative responses include independent snapshots and a dummy audit; no changes are stored. "
                         + "Registration returns an example account without storage; login ignores passwords "
                         + "and returns an example Bearer token."))
                 .components(new Components().addSecuritySchemes("exampleBearer", new SecurityScheme()

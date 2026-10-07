@@ -1,11 +1,11 @@
 package ru.dobryaki.dymsher.rental;
 
-
 import java.util.List;
 import java.util.Optional;
 
-/** Feature boundary reusable by later administration; read fixtures and action-stage snapshots only. */
+/** Feature boundary reusable by later administration; reads fixed demo data and action snapshots only. */
 public interface RentalProvider {
+    List<RentalRecord> list();
     List<RentalRecord> listForClient(long clientId);
     Optional<RentalRecord> findForClient(long rentalId, long clientId);
     Optional<RentalRecord> bookingAtPoint(String pointCode);

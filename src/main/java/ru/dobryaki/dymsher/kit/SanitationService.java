@@ -1,6 +1,6 @@
 package ru.dobryaki.dymsher.kit;
 
-
+import java.time.Instant;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import ru.dobryaki.dymsher.security.ActorContext;
@@ -11,6 +11,7 @@ import ru.dobryaki.dymsher.shared.model.SanitationResult;
 
 @Service
 public class SanitationService {
+    private static final Instant SANITIZED_AT = Instant.parse("2026-01-15T12:30:00Z");
     private final KitProvider kits;
     public SanitationService(KitProvider kits) { this.kits = kits; }
 
@@ -28,6 +29,6 @@ public class SanitationService {
         }
         KitStatus status = request.result() == SanitationResult.CLEANED ? KitStatus.READY : KitStatus.REPAIR;
         return new SanitationView(5001, new KitView(kitCode, pointCode, status), request.result(),
-                KitFixtures.SANITIZED_AT, request.comment());
+                SANITIZED_AT, request.comment());
     }
 }

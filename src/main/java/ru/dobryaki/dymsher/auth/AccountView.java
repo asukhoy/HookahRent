@@ -13,6 +13,6 @@ public record AccountView(
         AccountStatus status,
         boolean adultConfirmed,
         boolean hasDebt,
-        @Schema(description = "Assigned point for a partner; null for other roles.", example = "PT-0001")
+        @Schema(nullable = true, description = "Assigned point for a partner; null for other roles.", example = "PT-0001")
         String partnerPointCode) {
 }
