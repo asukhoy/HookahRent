@@ -36,19 +36,38 @@ public class AdminAccountController {
 
     @GetMapping
     @Operation(summary = "List administrative demo accounts", description = "Includes the independent debtor id 1 and blocked client id 6. Contacts originate from demo identities; command previews do not affect login.")
-    @ApiResponse(responseCode = "200", description = "Fixed operational accounts", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = AdminAccountView.class))))
-    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "200", description = "Fixed operational accounts", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = AdminAccountView.class)), examples = @ExampleObject(value = """
+                    [
+                      {"id":1,"email":"client@demo.dymsher","phone":"+70000000001","role":"CLIENT","status":"ACTIVE","adultConfirmed":true,"hasDebt":true,"partnerPointCode":null},
+                      {"id":2,"email":"partner@demo.dymsher","phone":"+70000000002","role":"PARTNER","status":"ACTIVE","adultConfirmed":true,"hasDebt":false,"partnerPointCode":"PT-0001"},
+                      {"id":3,"email":"admin@demo.dymsher","phone":"+70000000003","role":"ADMIN","status":"ACTIVE","adultConfirmed":true,"hasDebt":false,"partnerPointCode":null},
+                      {"id":4,"email":"partner-b@demo.dymsher","phone":"+70000000004","role":"PARTNER","status":"ACTIVE","adultConfirmed":true,"hasDebt":false,"partnerPointCode":"PT-0002"},
+                      {"id":6,"email":"blocked-client@demo.dymsher","phone":"+70000000006","role":"CLIENT","status":"BLOCKED","adultConfirmed":true,"hasDebt":false,"partnerPointCode":null}
+                    ]
+                    """)))
+    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"AUTHENTICATION_REQUIRED\",\"message\":\"An example Bearer token is required.\"}")))
+    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"ACCESS_DENIED\",\"message\":\"This operation is unavailable to this demo role.\"}")))
 
     public java.util.List<AdminAccountView> list(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor) { return accounts.list(actor); }
 
     @GetMapping("/{accountId}")
     @Operation(summary = "Get an operational demo account", description = "Returns the fixed original account scenario without secrets or bearer tokens.")
-    @ApiResponse(responseCode = "200", description = "Fixed operational account", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountView.class)))
-    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "200", description = "Fixed operational account", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountView.class), examples = @ExampleObject(value = """
+                    {
+                      "id": 1,
+                      "email": "client@demo.dymsher",
+                      "phone": "+70000000001",
+                      "role": "CLIENT",
+                      "status": "ACTIVE",
+                      "adultConfirmed": true,
+                      "hasDebt": true,
+                      "partnerPointCode": null
+                    }
+                    """)))
+    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"AUTHENTICATION_REQUIRED\",\"message\":\"An example Bearer token is required.\"}")))
+    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"ACCESS_DENIED\",\"message\":\"This operation is unavailable to this demo role.\"}")))
+    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_REQUEST\",\"message\":\"Use the documented parameter format.\"}")))
+    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"The requested resource is unavailable.\"}")))
 
     public AdminAccountView detail(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor, @Parameter(example = "1") @PathVariable long accountId) {
         return accounts.detail(actor, accountId);
@@ -56,12 +75,36 @@ public class AdminAccountController {
 
     @PostMapping("/{accountId}/block")
     @Operation(summary = "Simulate account blocking", description = "Requires a nonblank administrative reason. Returns an account and audit preview without changing lists, login, tokens or balances.")
-    @ApiResponse(responseCode = "200", description = "Account and audit snapshots", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountOperationView.class)))
-    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "409", description = "Existing code or incompatible operational fixture", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "200", description = "Account and audit snapshots", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountOperationView.class), examples = @ExampleObject(value = """
+                    {
+                      "account": {
+                        "id": 1,
+                        "email": "client@demo.dymsher",
+                        "phone": "+70000000001",
+                        "role": "CLIENT",
+                        "status": "BLOCKED",
+                        "adultConfirmed": true,
+                        "hasDebt": true,
+                        "partnerPointCode": null
+                      },
+                      "audit": {
+                        "id": 7009,
+                        "occurredAt": "2026-01-16T10:00:00Z",
+                        "actorId": 3,
+                        "action": "ACCOUNT_BLOCKED",
+                        "objectType": "ACCOUNT",
+                        "objectCode": "1",
+                        "reason": "Manual review of the demo account.",
+                        "before": {"id":1,"role":"CLIENT","status":"ACTIVE","hasDebt":true,"partnerPointCode":null},
+                        "after": {"id":1,"role":"CLIENT","status":"BLOCKED","hasDebt":true,"partnerPointCode":null}
+                      }
+                    }
+                    """)))
+    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"AUTHENTICATION_REQUIRED\",\"message\":\"An example Bearer token is required.\"}")))
+    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"ACCESS_DENIED\",\"message\":\"This operation is unavailable to this demo role.\"}")))
+    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_REQUEST\",\"message\":\"reason is required.\"}")))
+    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"The requested resource is unavailable.\"}")))
+    @ApiResponse(responseCode = "409", description = "Existing code or incompatible operational fixture", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_ACCOUNT_STATE\",\"message\":\"Only an ACTIVE fixture can be blocked.\"}")))
 
     public AdminAccountOperationView block(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor, @Parameter(example = "1") @PathVariable long accountId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminReasonRequest.class), examples = @ExampleObject(value = """
@@ -72,12 +115,36 @@ public class AdminAccountController {
 
     @PostMapping("/{accountId}/unblock")
     @Operation(summary = "Simulate account unblocking", description = "Requires a nonblank administrative reason. Returns an account and audit preview without changing lists, login, tokens or balances.")
-    @ApiResponse(responseCode = "200", description = "Account and audit snapshots", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountOperationView.class)))
-    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "409", description = "Existing code or incompatible operational fixture", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "200", description = "Account and audit snapshots", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountOperationView.class), examples = @ExampleObject(value = """
+                    {
+                      "account": {
+                        "id": 6,
+                        "email": "blocked-client@demo.dymsher",
+                        "phone": "+70000000006",
+                        "role": "CLIENT",
+                        "status": "ACTIVE",
+                        "adultConfirmed": true,
+                        "hasDebt": false,
+                        "partnerPointCode": null
+                      },
+                      "audit": {
+                        "id": 7010,
+                        "occurredAt": "2026-01-16T10:00:00Z",
+                        "actorId": 3,
+                        "action": "ACCOUNT_UNBLOCKED",
+                        "objectType": "ACCOUNT",
+                        "objectCode": "6",
+                        "reason": "Demo review completed.",
+                        "before": {"id":6,"role":"CLIENT","status":"BLOCKED","hasDebt":false,"partnerPointCode":null},
+                        "after": {"id":6,"role":"CLIENT","status":"ACTIVE","hasDebt":false,"partnerPointCode":null}
+                      }
+                    }
+                    """)))
+    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"AUTHENTICATION_REQUIRED\",\"message\":\"An example Bearer token is required.\"}")))
+    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"ACCESS_DENIED\",\"message\":\"This operation is unavailable to this demo role.\"}")))
+    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_REQUEST\",\"message\":\"reason is required.\"}")))
+    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"The requested resource is unavailable.\"}")))
+    @ApiResponse(responseCode = "409", description = "Existing code or incompatible operational fixture", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_ACCOUNT_STATE\",\"message\":\"Only a BLOCKED fixture can be unblocked.\"}")))
 
     public AdminAccountOperationView unblock(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor, @Parameter(example = "6") @PathVariable long accountId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminReasonRequest.class), examples = @ExampleObject(value = """
@@ -88,12 +155,36 @@ public class AdminAccountController {
 
     @PostMapping("/{accountId}/debt/clear")
     @Operation(summary = "Simulate client debt clearance", description = "Requires a nonblank administrative reason. Returns an account and audit preview without changing lists, login, tokens or balances.")
-    @ApiResponse(responseCode = "200", description = "Account and audit snapshots", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountOperationView.class)))
-    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "409", description = "Existing code or incompatible operational fixture", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "200", description = "Account and audit snapshots", content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminAccountOperationView.class), examples = @ExampleObject(value = """
+                    {
+                      "account": {
+                        "id": 1,
+                        "email": "client@demo.dymsher",
+                        "phone": "+70000000001",
+                        "role": "CLIENT",
+                        "status": "ACTIVE",
+                        "adultConfirmed": true,
+                        "hasDebt": false,
+                        "partnerPointCode": null
+                      },
+                      "audit": {
+                        "id": 7011,
+                        "occurredAt": "2026-01-16T10:00:00Z",
+                        "actorId": 3,
+                        "action": "DEBT_CLEARED",
+                        "objectType": "ACCOUNT",
+                        "objectCode": "1",
+                        "reason": "Demo debt cleared by administrator.",
+                        "before": {"id":1,"role":"CLIENT","status":"ACTIVE","hasDebt":true,"partnerPointCode":null},
+                        "after": {"id":1,"role":"CLIENT","status":"ACTIVE","hasDebt":false,"partnerPointCode":null}
+                      }
+                    }
+                    """)))
+    @ApiResponse(responseCode = "401", description = "Missing or unknown demo token", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"AUTHENTICATION_REQUIRED\",\"message\":\"An example Bearer token is required.\"}")))
+    @ApiResponse(responseCode = "403", description = "Administrator demo role required", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"ACCESS_DENIED\",\"message\":\"This operation is unavailable to this demo role.\"}")))
+    @ApiResponse(responseCode = "400", description = "Invalid request or undocumented field", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_REQUEST\",\"message\":\"reason is required.\"}")))
+    @ApiResponse(responseCode = "404", description = "Requested catalog or account fixture does not exist", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"The requested resource is unavailable.\"}")))
+    @ApiResponse(responseCode = "409", description = "Existing code or incompatible operational fixture", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_ACCOUNT_STATE\",\"message\":\"Debt clearance requires a CLIENT account with an outstanding simulated debt.\"}")))
 
     public AdminAccountOperationView clearDebt(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor, @Parameter(example = "1") @PathVariable long accountId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", schema = @Schema(implementation = AdminReasonRequest.class), examples = @ExampleObject(value = """

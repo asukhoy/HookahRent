@@ -30,9 +30,9 @@ import ru.dobryaki.dymsher.admin.AdminPointOperationView;
 @Tag(name = "Admin catalog", description = "Simulated catalog management; no changes are saved.")
 @SecurityRequirement(name = "exampleBearer")
 @ApiResponse(responseCode = "401", description = "Missing or unknown demo token",
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"AUTHENTICATION_REQUIRED\",\"message\":\"An example Bearer token is required.\"}")))
 @ApiResponse(responseCode = "403", description = "Administrator demo role required",
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"ACCESS_DENIED\",\"message\":\"This operation is unavailable to this demo role.\"}")))
 public class AdminPointController {
     private final AdminCatalogService catalog;
     private final AdminOperationsService operations;
@@ -44,20 +44,25 @@ public class AdminPointController {
 
     @GetMapping
     @Operation(summary = "List administrative demo points")
-    @ApiResponse(responseCode = "200", description = "Fixed administrative catalog", content = @Content(mediaType = "application/json", 
-            array = @ArraySchema(schema = @Schema(implementation = AdminPointView.class))))
+    @ApiResponse(responseCode = "200", description = "Fixed administrative catalog", content = @Content(mediaType = "application/json",
+            array = @ArraySchema(schema = @Schema(implementation = AdminPointView.class)), examples = @ExampleObject(value = """
+                    [
+                      {"code":"PT-0001","name":"Демо-точка А (кальянная)","address":"ул. Учебная, 1","active":true,"readyKits":2},
+                      {"code":"PT-0002","name":"Демо-точка Б (хостел)","address":"пр. Демонстрационный, 15","active":true,"readyKits":1}
+                    ]
+                    """)))
     public List<AdminPointView> list(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor) {
         return catalog.listPoints(actor);
     }
 
     @GetMapping("/{code}")
     @Operation(summary = "Get an administrative demo point")
-    @ApiResponse(responseCode = "200", description = "Administrative point", content = @Content(mediaType = "application/json", 
+    @ApiResponse(responseCode = "200", description = "Administrative point", content = @Content(mediaType = "application/json",
             schema = @Schema(implementation = AdminPointView.class), examples = @ExampleObject(value = """
                     {"code":"PT-0001","name":"Демо-точка А (кальянная)","address":"ул. Учебная, 1","active":true,"readyKits":2}
                     """)))
     @ApiResponse(responseCode = "404", description = "Requested catalog entry does not exist",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"The requested resource is unavailable.\"}")))
     public AdminPointView detail(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor,
             @Parameter(example = "PT-0001") @PathVariable String code) {
         return catalog.detailPoint(actor, code);
@@ -67,14 +72,35 @@ public class AdminPointController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Simulate point creation",
             description = "Returns the submitted values and a dummy audit. Neither object is stored.")
-    @ApiResponse(responseCode = "201", description = "Creation and audit snapshots", content = @Content(mediaType = "application/json", 
-            schema = @Schema(implementation = AdminPointOperationView.class)))
+    @ApiResponse(responseCode = "201", description = "Creation and audit snapshots", content = @Content(mediaType = "application/json",
+            schema = @Schema(implementation = AdminPointOperationView.class), examples = @ExampleObject(value = """
+                    {
+                      "point": {
+                        "code": "PT-0003",
+                        "name": "Демо-точка В (кафе)",
+                        "address": "ул. Примерная, 3",
+                        "active": true,
+                        "readyKits": 0
+                      },
+                      "audit": {
+                        "id": 7001,
+                        "occurredAt": "2026-01-16T10:00:00Z",
+                        "actorId": 3,
+                        "action": "POINT_CREATED",
+                        "objectType": "POINT",
+                        "objectCode": "PT-0003",
+                        "reason": "Открытие точки",
+                        "before": {},
+                        "after": {"code":"PT-0003","name":"Демо-точка В (кафе)","address":"ул. Примерная, 3","active":true,"readyKits":0}
+                      }
+                    }
+                    """)))
     @ApiResponse(responseCode = "400", description = "Malformed or invalid request",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_REQUEST\",\"message\":\"code is required.\"}")))
     @ApiResponse(responseCode = "409", description = "The catalog code already exists",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"DUPLICATE_CODE\",\"message\":\"An example point with this code already exists.\"}")))
     public AdminPointOperationView create(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor,
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", 
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json",
                     schema = @Schema(implementation = CreatePointRequest.class), examples = @ExampleObject(value = """
                             {"code":"PT-0003","name":"Демо-точка В (кафе)","address":"ул. Примерная, 3","reason":"Открытие точки"}
                             """))) @RequestBody CreatePointRequest request) {
@@ -84,15 +110,36 @@ public class AdminPointController {
     @PutMapping("/{code}")
     @Operation(summary = "Simulate point update",
             description = "Returns updated values and a dummy audit. Later queries remain unchanged.")
-    @ApiResponse(responseCode = "200", description = "Updated object and audit snapshots", content = @Content(mediaType = "application/json", 
-            schema = @Schema(implementation = AdminPointOperationView.class)))
+    @ApiResponse(responseCode = "200", description = "Updated object and audit snapshots", content = @Content(mediaType = "application/json",
+            schema = @Schema(implementation = AdminPointOperationView.class), examples = @ExampleObject(value = """
+                    {
+                      "point": {
+                        "code": "PT-0001",
+                        "name": "Демо-точка А (ремонт)",
+                        "address": "ул. Учебная, 1",
+                        "active": false,
+                        "readyKits": 2
+                      },
+                      "audit": {
+                        "id": 7002,
+                        "occurredAt": "2026-01-16T10:00:00Z",
+                        "actorId": 3,
+                        "action": "POINT_UPDATED",
+                        "objectType": "POINT",
+                        "objectCode": "PT-0001",
+                        "reason": "Плановый ремонт",
+                        "before": {"code":"PT-0001","name":"Демо-точка А (кальянная)","address":"ул. Учебная, 1","active":true,"readyKits":2},
+                        "after": {"code":"PT-0001","name":"Демо-точка А (ремонт)","address":"ул. Учебная, 1","active":false,"readyKits":2}
+                      }
+                    }
+                    """)))
     @ApiResponse(responseCode = "400", description = "Malformed or invalid request",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"INVALID_REQUEST\",\"message\":\"name is required.\"}")))
     @ApiResponse(responseCode = "404", description = "Requested catalog entry does not exist",
-            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class)))
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiError.class), examples = @ExampleObject(value = "{\"code\":\"RESOURCE_NOT_FOUND\",\"message\":\"The requested resource is unavailable.\"}")))
     public AdminPointOperationView update(@Parameter(hidden = true) @AuthenticationPrincipal ActorContext actor,
             @Parameter(example = "PT-0001") @PathVariable String code,
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", 
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json",
                     schema = @Schema(implementation = UpdatePointRequest.class), examples = @ExampleObject(value = """
                             {"name":"Демо-точка А (ремонт)","address":"ул. Учебная, 1","active":false,"reason":"Плановый ремонт"}
                             """))) @RequestBody UpdatePointRequest request) {
