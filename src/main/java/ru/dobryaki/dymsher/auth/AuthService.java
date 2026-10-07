@@ -31,7 +31,7 @@ public class AuthService {
         requireNonblank(request.password(), "password");
         AccountView account = accounts.findByEmail(request.email()).orElseThrow(() -> new ApiException(
                 HttpStatus.BAD_REQUEST, "DEMO_ACCOUNT_NOT_FOUND",
-                "Use client@demo.dymsher, partner@demo.dymsher or admin@demo.dymsher."));
+                "Use client@demo.dymsher, partner@demo.dymsher, partner-b@demo.dymsher or admin@demo.dymsher."));
         return new LoginResponse("Bearer", accounts.tokenFor(account), account);
     }
 

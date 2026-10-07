@@ -10,6 +10,7 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -24,6 +25,11 @@ public class ApiExceptionHandler {
     public ResponseEntity<ApiError> invalidBody(HttpMessageNotReadableException error) {
         return reply(HttpStatus.BAD_REQUEST, "INVALID_REQUEST",
                 "The request body must match the documented fields.");
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> invalidParameter(MethodArgumentTypeMismatchException error) {
+        return reply(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "Use the documented parameter format.");
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

@@ -19,10 +19,12 @@ public class ExampleAccountProvider implements AccountProvider {
             new AccountView(2, "partner@demo.dymsher", "+70000000002", Role.PARTNER,
                     AccountStatus.ACTIVE, true, false, "PT-0001"),
             new AccountView(3, "admin@demo.dymsher", "+70000000003", Role.ADMIN,
-                    AccountStatus.ACTIVE, true, false, null));
+                    AccountStatus.ACTIVE, true, false, null),
+            new AccountView(4, "partner-b@demo.dymsher", "+70000000004", Role.PARTNER,
+                    AccountStatus.ACTIVE, true, false, "PT-0002"));
 
     private static final Map<Long, String> TOKENS = Map.of(
-            1L, "demo-client", 2L, "demo-partner", 3L, "demo-admin");
+            1L, "demo-client", 2L, "demo-partner", 3L, "demo-admin", 4L, "demo-partner-b");
 
     @Override
     public List<AccountView> demoAccounts() {

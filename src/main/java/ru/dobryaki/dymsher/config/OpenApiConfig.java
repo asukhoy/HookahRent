@@ -12,11 +12,11 @@ public class OpenApiConfig {
     @Bean
     OpenAPI openApi() {
         return new OpenAPI().info(new Info().title("ДымШер API").version("0.1.0-SNAPSHOT")
-                .description("Runnable service with example responses for accounts, points and tariffs. "
+                .description("Runnable service with example responses for accounts, public catalog, rentals and partner operations. All lifecycle responses are independent fixed snapshots; no changes are stored. "
                         + "Registration returns an example account without storage; login ignores passwords "
                         + "and returns an example Bearer token."))
                 .components(new Components().addSecuritySchemes("exampleBearer", new SecurityScheme()
                         .type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("example token")
-                        .description("Use demo-client, demo-partner or demo-admin from the login response.")));
+                        .description("Use demo-client, demo-partner, demo-partner-b or demo-admin from the login response.")));
     }
 }

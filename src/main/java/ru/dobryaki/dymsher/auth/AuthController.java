@@ -48,7 +48,7 @@ public class AuthController {
 
     @PostMapping("/login")
     @Operation(summary = "Select a demo identity",
-            description = "Selects client, partner or administrator by their demo email. Any nonblank password "
+            description = "Selects client, partner A, partner B or administrator by their demo email. Any nonblank password "
                     + "is accepted and ignored. Returns a fixed Bearer token; it is not a JWT and has no expiry.")
     @ApiResponse(responseCode = "200", description = "Demo token and account", content = @Content(
             schema = @Schema(implementation = LoginResponse.class), examples = @ExampleObject(value = """

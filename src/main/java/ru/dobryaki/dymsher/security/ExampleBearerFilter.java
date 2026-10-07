@@ -43,7 +43,7 @@ public class ExampleBearerFilter extends OncePerRequestFilter {
                     ? accounts.actorForToken(header.substring(7).strip()) : java.util.Optional.<ActorContext>empty();
             if (actor.isEmpty()) {
                 errors.write(response, HttpStatus.UNAUTHORIZED, "INVALID_DEMO_TOKEN",
-                        "Use demo-client, demo-partner or demo-admin as a Bearer token.");
+                        "Use demo-client, demo-partner, demo-partner-b or demo-admin as a Bearer token.");
                 return;
             }
             var principal = actor.get();
