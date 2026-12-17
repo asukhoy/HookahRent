@@ -177,6 +177,8 @@ class ServerTest {
 
     @Test
     void roles() throws Exception {
+        get("points", null);
+        get("tariffs", null);
         for (var path : List.of("rentals", "partner/kits", "admin/accounts")) {
             call(401, "GET", path, null, null);
             for (String token : List.of(c, a, admin)) {

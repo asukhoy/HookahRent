@@ -21,42 +21,135 @@ jobs:
       TEST_DB_URL: jdbc:postgresql://127.0.0.1:5432/server_tests
       TEST_DB_USER: dymsher
       TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+      GITLEAKS_IMAGE: zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+      TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+      SPOTBUGS_VERSION: '4.9.8.2'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        id: checkout
         with:
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        id: java
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Run HTTP tests, generate SBOM, build local image and run SpotBugs
+      - name: Run Maven tests and generate JaCoCo and CycloneDX reports
+        id: maven
+        run: mvn -B -ntp clean verify
+      - name: Validate test and coverage reports
+        id: tests
+        if: ${{ !cancelled() && steps.maven.outcome == 'success' }}
+        run: python3 ops/verification.py check-tests
+      - name: Run SpotBugs
+        id: sast
+        if: ${{ !cancelled() && steps.maven.outcome == 'success' }}
         run: |
-          mvn -B -ntp clean verify com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:check
+          mvn -B -ntp "com.github.spotbugs:spotbugs-maven-plugin:${SPOTBUGS_VERSION}:check"
+          test -s target/spotbugsXml.xml
+      - name: Match the packaged JAR to its SBOM
+        id: package
+        if: ${{ !cancelled() && steps.maven.outcome == 'success' }}
+        run: |
           python3 ops/verify-package.py > target/package.txt
+          cp target/classes/META-INF/sbom/application.cdx.json target/bom.json
+      - name: Build the verified image
+        id: image
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
           docker build --target verified -t hrverify-app .
           docker image inspect hrverify-app --format '{{.Id}}' > target/image-id.txt
+      - name: Export the verified image for Trivy
+        id: export
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: |
           docker save hrverify-app -o target/server.tar
-      - name: Scan Git history and working tree
+          test -s target/server.tar
+      - name: Scan Git history for secrets
+        id: history
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |
-          docker run --rm -v "$PWD:/src" -w /src -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --log-opts=--all --report-path target/history.json .
-          docker run --rm -v "$PWD:/src" -w /src zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir --redact --report-path target/source.json src
-      - name: Scan application dependencies and container
+          mkdir -p target
+          docker run --rm -v "$PWD:/src" -w /src -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src "$GITLEAKS_IMAGE" git --redact --log-opts=--all --report-path target/history.json .
+          test -s target/history.json
+      - name: Scan src for secrets
+        id: source
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |
-          cp target/classes/META-INF/sbom/application.cdx.json target/bom.json
-          docker run --rm -v "$PWD/target:/scan" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 sbom --format json -o /scan/sca.json /scan/bom.json
-          docker run --rm -v "$PWD/target:/scan" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --scanners vuln --pkg-types os --format json -o /scan/image.json --input /scan/server.tar
-          sh ops/check-scans.sh
+          mkdir -p target
+          docker run --rm -v "$PWD:/src" -w /src "$GITLEAKS_IMAGE" dir --redact --report-path target/source.json src
+          test -s target/source.json
+      - name: Scan application dependencies
+        id: sca
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: docker run --rm -v "$PWD/target:/scan" "$TRIVY_IMAGE" sbom --format json -o /scan/sca.json /scan/bom.json
+      - name: Scan container OS packages
+        id: os_scan
+        if: ${{ !cancelled() && steps.export.outcome == 'success' }}
+        run: docker run --rm -v "$PWD/target:/scan" "$TRIVY_IMAGE" image --scanners vuln --pkg-types os --format json -o /scan/image.json --input /scan/server.tar
+      - name: Test the scan gate with synthetic reports
+        id: gate_test
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        shell: bash
+        run: |
+          mkdir -p target
+          python3 ops/test-check-scans.py | tee target/scan-gate-test.txt
+      - name: Enforce the severity threshold
+        id: gate
+        if: ${{ !cancelled() && steps.sca.outcome == 'success' && steps.os_scan.outcome == 'success' }}
+        run: sh ops/check-scans.sh
       - name: Verify runtime role and production endpoints
-        run: python3 ops/verify-runtime.py
+        id: prod
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        shell: bash
+        run: python3 ops/verify-runtime.py | tee target/prod.txt
+      - name: Record verification evidence and write the job summary
+        if: always()
+        env:
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+          VERIFICATION_OUTCOMES: >-
+            {
+              "checkout": "${{ steps.checkout.outcome }}",
+              "java": "${{ steps.java.outcome }}",
+              "maven": "${{ steps.maven.outcome }}",
+              "tests": "${{ steps.tests.outcome }}",
+              "sast": "${{ steps.sast.outcome }}",
+              "package": "${{ steps.package.outcome }}",
+              "image": "${{ steps.image.outcome }}",
+              "export": "${{ steps.export.outcome }}",
+              "history": "${{ steps.history.outcome }}",
+              "source": "${{ steps.source.outcome }}",
+              "sca": "${{ steps.sca.outcome }}",
+              "os_scan": "${{ steps.os_scan.outcome }}",
+              "gate_test": "${{ steps.gate_test.outcome }}",
+              "gate": "${{ steps.gate.outcome }}",
+              "prod": "${{ steps.prod.outcome }}"
+            }
+        run: python3 ops/verification.py summary
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: reports
         if: always()
         with:
-          name: server-${{ github.sha }}
+          name: server-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          if-no-files-found: error
           path: |
-            target/*.json
+            target/verification.json
+            target/bom.json
+            target/history.json
+            target/source.json
+            target/sca.json
+            target/image.json
             target/spotbugsXml.xml
-            target/*.txt
+            target/package.txt
+            target/image-id.txt
+            target/scan-gate-test.txt
+            target/prod.txt
             target/surefire-reports/*.txt
-            target/site/jacoco/jacoco.csv
+            target/site/jacoco/jacoco.*
+      - name: Link the uploaded evidence
+        if: ${{ always() && steps.reports.outcome == 'success' }}
+        env:
+          ARTIFACT_URL: ${{ steps.reports.outputs.artifact-url }}
+        run: printf '\n[Download verification reports](%s)\n' "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"

@@ -8,7 +8,7 @@
 |---|---|
 | Кандидат | коммит с этим файлом в `hw-2` поверх [51fd698](https://github.com/asukhoy/HookahRent/commit/51fd698d25232db0ba98886d5e1a598329d47d77) «fix: secutiry violations». `src/main` совпадает с 51fd698: серверный код не менялся |
 | Исходный снимок задачи | [8ba8240](https://github.com/asukhoy/HookahRent/commit/8ba824048dd25aa49423b54dd91ebc439cd92d1a). Работа начата на [e8cdb33](https://github.com/asukhoy/HookahRent/commit/e8cdb336224b843e12086197632f31f80753bacd) (8ba8240 + только `.agents/skills`), затем перенесена на 51fd698 — см. [перенос между версиями](#перенос-результатов-с-e8cdb33-на-51fd698) |
-| CI | [8ba8240 — success](https://github.com/asukhoy/HookahRent/actions/runs/50142833963), [e8cdb33 — success](https://github.com/asukhoy/HookahRent/actions/runs/50144187861). По 51fd698 и кандидату запуска CI нет: коммит не отправлен |
+| CI | [8ba8240 — success](https://github.com/asukhoy/HookahRent/actions/runs/50142833963), [e8cdb33 — success](https://github.com/asukhoy/HookahRent/actions/runs/50144187861), [51fd698 — success](https://github.com/asukhoy/HookahRent/actions/runs/50157841659), [ac6d448 — success](https://github.com/asukhoy/HookahRent/actions/runs/50162961290) и [его артефакт](https://github.com/asukhoy/HookahRent/actions/runs/50162961290/artifacts/17166153695). Прогон ac6d448 относится к исходному снимку до доработки CI. |
 | Среда | WSL2 Ubuntu 24.04, OpenJDK 21.0.12.1, Maven 3.8.7 (README требует 3.9; сборка на 3.8.7 прошла), Docker 28.0.1 |
 | БД | отдельный контейнер `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93` (тот же digest, что в CI), PostgreSQL 16.16, 127.0.0.1:55438, база `server_tests`. Каждый контекст Spring получает свою схему `t_…`, удаляемую при завершении JVM |
 
@@ -17,14 +17,28 @@
 Переменные `TEST_DB_URL`, `TEST_DB_USER`, `TEST_DB_PASSWORD` — как в [README](README.md). Без них тесты сами поднимают PostgreSQL 16 через Testcontainers (нужен Docker).
 
 ```bash
-mvn -B clean verify                                       # 132 теста, покрытие в target/site/jacoco
+mvn -B clean verify
+python3 ops/verification.py check-tests
 mvn '-Dtest=StaleAuthorityRaceTest,PointCodeLimitTest' test   # выборочный запуск, как в test-local-changes
-mvn -Dgroups=known-defect -Dtest.excludedGroups= \
-    '-Dtest=KnownDefectsTest,ProdProfileTest' test        # воспроизведение дефектов: ожидается FAIL
 git apply evidence/ek3-tests/mutations/M1-stale-authority.patch   # проверка чувствительности тестов
 mvn '-Dtest=StaleAuthorityRaceTest,ServerTest#reassignmentAndRevocation' test
 git checkout -- src/main                                  # обязательно вернуть исходный код
 ```
+
+Выборочный прогон может заменить XML основного набора. Для отдельного ручного запуска `known-defect` сохраняйте XML в новый каталог и передавайте фактический код Maven классификатору.
+
+```bash
+reports="$(mktemp -d)"
+if mvn -B -ntp -Dgroups=known-defect -Dtest.excludedGroups= \
+    '-Dtest=KnownDefectsTest,ProdProfileTest' "-Dtest.reportsDirectory=$reports" test; then
+  mvn_status=0
+else
+  mvn_status=$?
+fi
+python3 ops/known-defects-report.py "$reports" "$mvn_status"
+```
+
+`expected_defect` требует совпадения теста и ожидаемого утверждения. `unexpected_pass` требует повторной проверки и согласования снятия тега с автором исправления. `test_or_environment_error`, `missing_or_skipped` и `unexpected_failure` оставляют дефект неподтверждённым для этого прогона. Нулевой код классификатора означает, что ожидаемые дефекты воспроизвелись. Исходный Maven при этом завершился с кодом 1.
 
 ## Итог прогонов
 

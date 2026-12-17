@@ -35,19 +35,34 @@ docker compose up --build -d
 
 Укажите TEST_DB_URL (JDBC без параметров), TEST_DB_USER и TEST_DB_PASSWORD для отдельной тестовой базы PostgreSQL. Нужны права создать собственную схему. Тесты поднимают сервис на случайном loopback-порту и удаляют свою уникальную схему после прогона. Другие схемы не очищаются.
 
-```powershell
-mvn -B clean verify com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:check
+```bash
+mvn -B -ntp clean verify
+python3 ops/verification.py check-tests
+mvn -B -ntp com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:check
 python3 ops/verify-package.py
 docker build --target verified -t hrverify-app .
+docker image inspect hrverify-app --format '{{.Id}}'
 docker save hrverify-app -o target/server.tar
-gitleaks git --log-opts=--all --redact --report-path target/history.json .
-gitleaks dir --redact --report-path target/source.json src
-trivy sbom --format json -o target/sca.json target/classes/META-INF/sbom/application.cdx.json
-trivy image --scanners vuln --pkg-types os --format json -o target/image.json --input target/server.tar
+python3 ops/test-check-scans.py
+# Выполните шаги Gitleaks и Trivy из server.yml с указанными там digest.
 sh ops/check-scans.sh
 python3 ops/verify-runtime.py
 ```
 
-Для скриптов нужны Python 3, sh, jq и Docker Compose v2. Скрипт verify-runtime.py создаёт отдельный проект со случайным именем, учётными данными и временным томом. После проверки он удаляет только этот проект и его том. Проверять следует образ из того же JAR, который прошёл сверку с ведомостью.
+Для скриптов нужны Python 3.11 или новее, sh, jq и Docker Compose v2. Скрипт verify-runtime.py создаёт отдельный проект со случайным именем, учётными данными и временным томом. После проверки он удаляет только этот проект и его том. Проверять следует образ из того же JAR, который прошёл сверку с ведомостью.
 
-Перед clean остановите процесс, использующий target/dymsher.jar. Для пассивной проверки запустите собственный ZAP с локальным прокси 127.0.0.1:18652 и пустой сессией, затем `mvn "-DlocalZap=true" test`. Дождитесь окончания очереди passive scan. Используйте только тестовую БД. Не публикуйте исходную историю HTTP, в ней есть токены и пароли. В evidence оставлены только статусы, адреса без параметров и обезличенные сигналы.
+Перед `clean` остановите процесс, использующий `target/dymsher.jar`. В [Server verification](.github/workflows/server.yml) статус каждого этапа виден в Summary, а в артефакте `server-<sha>-attempt-<номер>` есть `verification.json` с SHA checkout и PR, версиями инструментов, хешами JAR/SBOM, ID образа и путями к доступным отчётам. Проверка порога требует два отчёта Trivy с пакетами ожидаемого класса и отклоняет любую находку High/Critical. Пример контрольного отказа показывает `ops/test-check-scans.py` на синтетических данных.
+
+Основной набор исключает тег `known-defect`. Для отдельного разбора есть [инструкция и классификация результатов](TESTS-EK3.md#как-повторить).
+
+### Пассивный DAST
+
+В Linux, WSL или Windows с Java 21, Maven и отдельной тестовой БД распакуйте официальный [ZAP 2.17.1](https://github.com/zaproxy/zaproxy/releases/tag/v2.17.1). Освободите локальный порт 18652 и выполните:
+
+```bash
+python3 ops/verify-dast.py /path/to/ZAP_2.17.1/zap-2.17.1.jar
+```
+
+Сценарий запускает ZAP на loopback во временном каталоге, выполняет `ServerTest#roles` на `SpringBootTest` с профилем dev и ждёт нулевой очереди. Только HTTP-клиент `ServerTest` читает `-DlocalZap=true`. Клиенты `ApiTestBase` (включая `ProdProfileTest`) и проверки контейнера ходят напрямую.
+
+Проверьте `target/zap-passive.json`. По фактической истории прокси должны быть видны публичные GET каталога, успешные GET клиента, партнёра и администратора и ожидаемые 401/403 на защищённых маршрутах. Роль успешного запроса подтверждает сценарий `roles`, а запись ZAP подтверждает прохождение через прокси. Нулевой трафик, недоступная очередь, падение теста или неполная матрица завершают прогон ошибкой. Отчёт указывает SHA checkout и хеш diff исходников и тестов для незакоммиченного снимка. В область входят только показанные маршруты dev. Исходная HTTP-история содержит синтетические пароли и JWT и удаляется вместе с временной сессией. Для prod применяйте отдельную проверку образа.

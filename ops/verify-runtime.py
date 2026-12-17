@@ -79,7 +79,7 @@ try:
         for auth, status in ((None, 401), (token, 404)):
             if set(request(path, status, auth)) != {"code", "message", "requestId"}:
                 raise RuntimeError("Unexpected diagnostic fields")
-    print("PASS prod: UID 10001, restricted role, audit, health, login and 18 access checks")
 finally:
     run(*compose, "down", "--volumes", "--remove-orphans")
     run("docker", "image", "rm", project + "-app")
+print("PASS prod: UID 10001, restricted role, audit, health, login and 18 access checks")

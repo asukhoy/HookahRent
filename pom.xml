@@ -24,6 +24,7 @@
         <jacoco.version>0.8.13</jacoco.version>
         <!-- Reproducers of open SR/D deviations; run with -Dgroups=known-defect -Dtest.excludedGroups= -->
         <test.excludedGroups>known-defect</test.excludedGroups>
+        <test.reportsDirectory>${project.build.directory}/surefire-reports</test.reportsDirectory>
     </properties>
 
     <dependencies>
@@ -83,6 +84,8 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <excludedGroups>${test.excludedGroups}</excludedGroups>
+                    <failIfNoTests>true</failIfNoTests>
+                    <reportsDirectory>${test.reportsDirectory}</reportsDirectory>
                 </configuration>
             </plugin>
             <plugin>
