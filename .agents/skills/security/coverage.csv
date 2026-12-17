@@ -1,0 +1,156 @@
+rule_id,rule_title,skill,reference
+access-existence,"Скрывайте существование недоступного объекта, когда это чувствительно",secure-authorization,secure-authorization/references/access.md
+access-horizontal,Проверяйте доступ к каждому объекту в пределах одной роли,secure-authorization,secure-authorization/references/access.md
+access-matrix,Определите матрицу полномочий до реализации,secure-authorization,secure-authorization/references/access.md
+access-paths,Обеспечьте проверку на каждом пути к ресурсу,secure-authorization,secure-authorization/references/access.md
+access-scope,Проверяйте принадлежность подразделению и область выборки,secure-authorization,secure-authorization/references/access.md
+access-server,Применяйте ограничения на сервере независимо от интерфейса,secure-authorization,secure-authorization/references/access.md
+access-side-effects,Не допускайте побочных изменений при отказе,secure-authorization,secure-authorization/references/access.md
+access-state,Разделяйте право на действие и допустимость перехода состояния,secure-authorization,secure-authorization/references/access.md
+access-vertical,Проверяйте право на каждую привилегированную операцию,secure-authorization,secure-authorization/references/access.md
+audit-accountability,Обеспечьте прослеживаемость привилегированного действия,secure-authorization,secure-authorization/references/audit.md
+audit-integrity,Защитите историю событий от переписывания,secure-authorization,secure-authorization/references/audit.md
+availability-attempts,Ограничьте серию неверных обращений,secure-state,secure-state/references/availability.md
+availability-isolation,Локализуйте исчерпание ресурсов вспомогательной функцией,secure-state,secure-state/references/availability.md
+availability-volume,Ограничьте объём и частоту входящего потока,secure-state,secure-state/references/availability.md
+ci-artifacts,Сохраняйте паспорт прогона и первичные результаты,secure-ci,secure-ci/references/ci.md
+ci-clean,Собирайте из чистого состояния с зафиксированной средой,secure-ci,secure-ci/references/ci.md
+ci-failure,Завершайте запуск CI ошибкой при сбое обязательной проверки,secure-ci,secure-ci/references/ci.md
+ci-fixtures,Восстанавливайте исходное состояние стенда,secure-ci,secure-ci/references/ci.md
+ci-readiness,Дожидайтесь готовности зависимостей по наблюдаемому признаку,secure-ci,secure-ci/references/ci.md
+ci-runtime,Различайте сборку образа и работу запущенного экземпляра,secure-ci,secure-ci/references/ci.md
+ci-trigger,Свяжите обязательные запуски CI с изменениями,secure-ci,secure-ci/references/ci.md
+dast-authorization,Согласуйте границы динамической проверки,dast-evidence,dast-evidence/references/dast.md
+dast-confirmation,Подтверждайте предупреждения по наблюдаемому поведению,dast-evidence,dast-evidence/references/dast.md
+dast-coverage,Измеряйте фактическое покрытие интерфейсов,dast-evidence,dast-evidence/references/dast.md
+dast-isolation,Изолируйте данные и внешние эффекты проверок,dast-evidence,dast-evidence/references/dast.md
+dast-retest,Повторите динамический сценарий на исправленной поставке,dast-evidence,dast-evidence/references/dast.md
+dast-roles,Проверяйте доступ с разными личностями и ролями,dast-evidence,dast-evidence/references/dast.md
+dast-session,Доказывайте действительность сессии в ходе проверки,dast-evidence,dast-evidence/references/dast.md
+dast-technique,Выбирайте технику динамической проверки по угрозе,dast-evidence,dast-evidence/references/dast.md
+design-alternatives,Сравнивайте меры для одного и того же свойства,security-design,security-design/references/design.md
+design-assumptions,Явно задайте предпосылки и пределы защиты,security-design,security-design/references/design.md
+design-decision,Обосновывайте выбор защитного механизма,security-design,security-design/references/design.md
+design-defaults,Определите безопасное поведение по умолчанию и при сбое,security-design,security-design/references/design.md
+design-defense,Проверяйте совместное действие защитных мер,security-design,security-design/references/design.md
+design-document-binding,Связывайте проверочный код с предъявленным документом,security-design,security-design/references/design.md
+design-least-privilege,Выдавайте только необходимые полномочия,security-design,security-design/references/design.md
+design-response,Ограничивайте состав ответа на сервере,security-design,security-design/references/design.md
+design-review,Ищите контрпример и обновляйте всю цепочку,security-design,security-design/references/design.md
+design-separation,Разделяйте критические обязанности,security-design,security-design/references/design.md
+design-surface,Убирайте лишние точки воздействия,security-design,security-design/references/design.md
+design-verification,Спроектируйте проверку выбранного механизма,security-design,security-design/references/design.md
+errors-diagnostics,Сохраняйте защищённую диагностику сбоя,secure-disclosure,secure-disclosure/references/errors.md
+errors-redaction,Исключите чувствительные данные из журналов и ответов,secure-disclosure,secure-disclosure/references/errors.md
+errors-response,Не раскрывайте внутренности сервиса в ошибках,secure-disclosure,secure-disclosure/references/errors.md
+evidence-ai,Проверяйте и раскрывайте существенное использование ИИ,security-evidence,security-evidence/references/evidence.md
+evidence-claim,Ограничивайте утверждение наблюдаемыми фактами,security-evidence,security-evidence/references/evidence.md
+evidence-contribution,Фиксируйте личный вклад в подтверждение безопасности,security-evidence,security-evidence/references/evidence.md
+evidence-coverage,Проверяйте полноту по угрозам и достаточность по свойствам,security-evidence,security-evidence/references/evidence.md
+evidence-index,Обеспечьте воспроизводимость ключевых выводов,security-evidence,security-evidence/references/evidence.md
+evidence-provenance,Отделяйте реальные проверки от учебных и чужих результатов,security-evidence,security-evidence/references/evidence.md
+evidence-version,Обосновывайте перенос результатов между версиями,security-evidence,security-evidence/references/evidence.md
+findings-classification,"Различайте подтверждение, ошибочный сигнал и неприменимость",security-triage,security-triage/references/findings.md
+findings-combination,Оценивайте общий риск взаимосвязанных недостатков,security-triage,security-triage/references/findings.md
+findings-conflict,Разбирайте противоречия между проверками,security-triage,security-triage/references/findings.md
+findings-duplicates,Объединяйте сигналы по общей причине,security-triage,security-triage/references/findings.md
+findings-exception,Ограничивайте область и срок исключения из анализа,security-triage,security-triage/references/findings.md
+findings-register,Ведите общий реестр наблюдений и решений,security-triage,security-triage/references/findings.md
+http-cache,"Запрещайте хранение чувствительных ответов, если этого требует политика",secure-disclosure,secure-disclosure/references/http.md
+http-debug,Ограничьте доступ к служебной диагностике,secure-disclosure,secure-disclosure/references/http.md
+http-fingerprint,Сокращайте раскрытие технических сведений в ответах,secure-disclosure,secure-disclosure/references/http.md
+http-nosniff,Проверяйте требуемый заголовок `nosniff`,secure-disclosure,secure-disclosure/references/http.md
+identity-authentication,Отделяйте установление личности от проверки полномочий,secure-identity,secure-identity/references/identity.md
+identity-context,Получайте роль и владельца из доверенного контекста,secure-identity,secure-identity/references/identity.md
+identity-device,Привяжите телеметрию к проверенному устройству,secure-identity,secure-identity/references/identity.md
+identity-enumeration,Не выдавайте существование учётной записи при входе,secure-identity,secure-identity/references/identity.md
+identity-link-disclosure,Не раскрывайте состояние ссылки при отказе,secure-identity,secure-identity/references/identity.md
+identity-link-lifetime,Проверяйте срок и отзыв маркера при обращении,secure-identity,secure-identity/references/identity.md
+identity-link-randomness,Исключите предсказуемую генерацию публичных кодов,secure-identity,secure-identity/references/identity.md
+identity-link-recipient,Учитывайте передачу персональной ссылки постороннему,secure-identity,secure-identity/references/identity.md
+identity-link-replacement,Отзывайте старую ссылку при перевыпуске,secure-identity,secure-identity/references/identity.md
+identity-link-replay,Погашайте одноразовую ссылку при первом успешном использовании,secure-identity,secure-identity/references/identity.md
+identity-password,Хешируйте пароли адаптивной функцией с индивидуальной солью,secure-identity,secure-identity/references/identity.md
+identity-salt,Генерируйте отдельную случайную соль для каждого пароля,secure-identity,secure-identity/references/identity.md
+identity-verifier,Проверяйте пароль библиотечной функцией,secure-identity,secure-identity/references/identity.md
+image-base,Выбирайте поддерживаемую основу по потребностям выполнения,secure-containers,secure-containers/references/image.md
+image-identity,Идентифицируйте образ по неизменяемому значению,secure-containers,secure-containers/references/image.md
+image-multistage,Отделите инструменты сборки от рабочей поставки,secure-containers,secure-containers/references/image.md
+image-rebuild,Обновляйте свидетельства после пересборки,secure-containers,secure-containers/references/image.md
+image-scan,Сканируйте конкретный финальный образ в CI,secure-containers,secure-containers/references/image.md
+image-update,Управляйте обновлением базового образа,secure-containers,secure-containers/references/image.md
+image-user,Запускайте приложение с ограниченными правами,secure-containers,secure-containers/references/image.md
+input-catalog,Принимайте только разрешённые значения справочника,secure-input,secure-input/references/input.md
+input-command,Не собирайте команды оболочки из пользовательских строк,secure-input,secure-input/references/input.md
+input-depth,Ограничивайте глубину вложенных данных при разборе,secure-input,secure-input/references/input.md
+input-format,Ограничьте размер и проверяйте структуру до использования,secure-input,secure-input/references/input.md
+input-normalization,Нормализуйте по контракту до проверки и сохранения,secure-input,secure-input/references/input.md
+input-path,Ограничьте доступ к файлам разрешённым каталогом,secure-input,secure-input/references/input.md
+input-semantics,Проверяйте смысл значений и отношения полей,secure-input,secure-input/references/input.md
+input-sql,Передавайте значения в SQL через параметры,secure-input,secure-input/references/input.md
+input-sql-identifiers,Выбирайте имена полей SQL из фиксированного набора,secure-input,secure-input/references/input.md
+input-trust,Проверяйте недоверенный ввод на сервере,secure-input,secure-input/references/input.md
+input-uniqueness,Защитите уникальность канонического значения в хранилище,secure-input,secure-input/references/input.md
+model-flows,Моделируйте движение данных по реальному сценарию,security-threat-model,security-threat-model/references/model.md
+model-maintenance,Обновляйте модель при изменении продукта,security-threat-model,security-threat-model/references/model.md
+model-priority,Обоснуйте применимость и приоритет угрозы отдельно,security-threat-model,security-threat-model/references/model.md
+model-scenario,Описывайте угрозы как конкретные сценарии ущерба,security-threat-model,security-threat-model/references/model.md
+model-stride,Проверяйте потоки по шести категориям STRIDE,security-threat-model,security-threat-model/references/model.md
+model-trace,Свяжите угрозу с требованием через общее свойство,security-threat-model,security-threat-model/references/model.md
+model-trust,Обозначайте границы доверия,security-threat-model,security-threat-model/references/model.md
+privacy-public,Не публикуйте персональные сведения участников,secure-disclosure,secure-disclosure/references/privacy.md
+privacy-test-data,Используйте синтетические данные в учебных и тестовых сценариях,secure-disclosure,secure-disclosure/references/privacy.md
+release-alternatives,Сравнивайте способы обработки существенного риска,release-gate,release-gate/references/release.md
+release-blockers,Обоснуйте блокирующие и неблокирующие условия,release-gate,release-gate/references/release.md
+release-candidate,Зафиксируйте однозначного кандидата на выпуск,release-gate,release-gate/references/release.md
+release-closure,Закрывайте обязательство только после проверки результата,release-gate,release-gate/references/release.md
+release-compensation,Докажите действие компенсирующей меры,release-gate,release-gate/references/release.md
+release-conditional,Разрешайте условный выпуск только с обоснованной отсрочкой,release-gate,release-gate/references/release.md
+release-decision,Выводите решение о выпуске из заранее заданных условий,release-gate,release-gate/references/release.md
+release-denial,Откажите в выпуске при неподтверждённой обязательной защите,release-gate,release-gate/references/release.md
+release-freeze,Ограничивайте изменения после фиксации объёма выпуска,release-gate,release-gate/references/release.md
+release-gate,Установите критерий допуска до выбора итога,release-gate,release-gate/references/release.md
+release-residual,Опишите остаточный риск и основание допустимости,release-gate,release-gate/references/release.md
+release-unknown,Различайте отсутствие доказательств и доказанное нарушение,release-gate,release-gate/references/release.md
+requirements-acceptance,Задавайте наблюдаемые критерии приёмки,security-requirements,security-requirements/references/requirements.md
+requirements-asvs,Проверяйте применимость пункта ASVS,security-requirements,security-requirements/references/requirements.md
+requirements-mechanism,Отделяйте обязательное поведение от выбранной технологии,security-requirements,security-requirements/references/requirements.md
+requirements-property,Формулируйте требования через защищаемые свойства,security-requirements,security-requirements/references/requirements.md
+requirements-register,Сохраняйте устойчивые идентификаторы и приоритеты требований,security-requirements,security-requirements/references/requirements.md
+sast-flow,Проследите данные от источника до чувствительной операции,security-triage,security-triage/references/sast.md
+sast-rerun,Повторяйте анализ после исправления в сопоставимых условиях,security-triage,security-triage/references/sast.md
+sast-scope,Фиксируйте правила и область статического анализа,security-triage,security-triage/references/sast.md
+sbom-generation,Формируйте ведомость для определённого объекта,secure-dependencies,secure-dependencies/references/sbom.md
+sbom-graph,Проверяйте идентификаторы и связи CycloneDX,secure-dependencies,secure-dependencies/references/sbom.md
+sbom-limits,"Различайте состав, уязвимость и риск",secure-dependencies,secure-dependencies/references/sbom.md
+sca-advisory,Сверяйте идентичность пакета и затронутые версии,secure-dependencies,secure-dependencies/references/sca.md
+sca-graph,Восстанавливайте прямые и транзитивные зависимости,secure-dependencies,secure-dependencies/references/sca.md
+sca-priority,Не подменяйте приоритет продукта числом CVSS,secure-dependencies,secure-dependencies/references/sca.md
+sca-reachability,Установите достижимость уязвимой функции,secure-dependencies,secure-dependencies/references/sca.md
+sca-refresh,Пересматривайте поставленные версии при появлении новых сведений,secure-dependencies,secure-dependencies/references/sca.md
+sca-remediation,Проверяйте результат обновления или удаления зависимости,secure-dependencies,secure-dependencies/references/sca.md
+sca-resolution,Проверяйте фактический состав сборки,secure-dependencies,secure-dependencies/references/sca.md
+scope-assets,Определите активы и последствия нарушения,security-requirements,security-requirements/references/scope.md
+scope-boundary,Определите границу защищаемого продукта,security-requirements,security-requirements/references/scope.md
+scope-lifecycle,Проверяйте безопасность при каждом существенном изменении,security-requirements,security-requirements/references/scope.md
+scope-ownership,Назначайте ответственность за внешние взаимодействия,security-requirements,security-requirements/references/scope.md
+scope-standards,Сопоставляйте практики со стандартом по фактическим результатам,security-requirements,security-requirements/references/scope.md
+scope-transfer,Пересмотрите допущения при переносе решения на новый продукт,security-requirements,security-requirements/references/scope.md
+secrets-delivery,Отделяйте секреты от исходников и публичных параметров,secure-secrets,secure-secrets/references/secrets.md
+secrets-history,Проверяйте историю изменений на секреты,secure-secrets,secure-secrets/references/secrets.md
+secrets-image,Не допускайте попадания секретов в образ и слои,secure-secrets,secure-secrets/references/secrets.md
+secrets-revoke,Отзывайте скомпрометированные ключи в первую очередь,secure-secrets,secure-secrets/references/secrets.md
+state-concurrency,Предотвращайте конфликт бронирований при конкурентной записи,secure-state,secure-state/references/state.md
+state-interval,Отклоняйте недопустимые интервалы бронирования,secure-state,secure-state/references/state.md
+state-stale,Проверяйте актуальное состояние в момент операции,secure-state,secure-state/references/state.md
+state-transition,Меняйте владельца только через подтверждённую предметную операцию,secure-state,secure-state/references/state.md
+testing-cause,Устраняйте причину нарушения,security-regression,security-regression/references/testing.md
+testing-confidence,Отличайте уверенность инструмента от тяжести и приоритета,security-regression,security-regression/references/testing.md
+testing-evidence,Собирайте доказательство исправления от причины до результата,security-regression,security-regression/references/testing.md
+testing-existing,Подтверждайте работающую защиту без искусственной уязвимости,security-regression,security-regression/references/testing.md
+testing-negative,"Докажите, что негативная проверка обнаруживает нарушение",security-regression,security-regression/references/testing.md
+testing-positive,Подтверждайте сохранение разрешённой операции,security-regression,security-regression/references/testing.md
+testing-preconditions,Подтверждайте предусловия негативного теста,security-regression,security-regression/references/testing.md
+testing-regression,Определяйте область регрессии из изменённого механизма,security-regression,security-regression/references/testing.md
+testing-reproduction,Воспроизводите нарушение на известной версии,security-regression,security-regression/references/testing.md
+testing-roles,Проверяйте запрет для вошедшего пользователя без нужной роли,security-regression,security-regression/references/testing.md

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Модель угроз"
+  short_description: "Построить потоки и приоритетный реестр угроз"
+  default_prompt: "Используй $security-threat-model. Обнови модель угроз после подключения внешней доставки уведомлений."

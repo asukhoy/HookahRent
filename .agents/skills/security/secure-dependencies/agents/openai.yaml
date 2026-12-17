@@ -1,0 +1,4 @@
+interface:
+  display_name: "Зависимости и SBOM"
+  short_description: "Сопоставить состав выпуска и условия уязвимости"
+  default_prompt: "Используй $secure-dependencies. Сопоставь граф пакетов, ведомость поставки и уведомление об уязвимости."

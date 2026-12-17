@@ -1,0 +1,4 @@
+interface:
+  display_name: "Проверка исправлений"
+  short_description: "Подтвердить исправление и сохранение функции"
+  default_prompt: "Используй $security-regression. Проверь, что отказ в отмене чужой брони вызван проверкой прав."
