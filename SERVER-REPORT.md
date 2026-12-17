@@ -1,5 +1,7 @@
 # Сервер ДымШера · сравнение с hw-1
 
+Этот отчёт сохранён для исходного прогона. См. [результаты повторной проверки](SECURITY-REVIEW.md).
+
 База сравнения — [1ce23a6 на GitHub](https://github.com/asukhoy/HookahRent/tree/1ce23a684d529dd0931ebd6b6eb12d4948f33c8d). Проверена локальная ветка ek3-local. [Все 39 операций](API.md) · [Запуск](README.md) · [Спецификация](evidence/openapi.json).
 
 | Область | В GitHub | Проверенный вариант |

@@ -1,0 +1,85 @@
+{
+  "version": "2.17.1",
+  "messages": 356,
+  "pending": 0,
+  "alerts": [
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10112",
+      "risk": "Informational",
+      "confidence": "Medium",
+      "name": "Session Management Response Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10109",
+      "risk": "Informational",
+      "confidence": "Medium",
+      "name": "Modern Web Application"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "Low",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Authentication Request Identified"
+    },
+    {
+      "pluginId": "90022",
+      "risk": "Low",
+      "confidence": "Medium",
+      "name": "Application Error Disclosure"
+    },
+    {
+      "pluginId": "10112",
+      "risk": "Informational",
+      "confidence": "High",
+      "name": "Session Management Response Identified"
+    },
+    {
+      "pluginId": "10111",
+      "risk": "Informational",
+      "confidence": "Low",
+      "name": "Authentication Request Identified"
+    }
+  ]
+}

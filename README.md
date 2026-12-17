@@ -1,8 +1,8 @@
 # ДымШер · сервер аренды
 
-[API и роли](API.md) · [Паспорт](PROJECT.md) · [Проверки и ограничения](SERVER-REPORT.md)
+[API и роли](API.md) · [Паспорт](PROJECT.md) · [Повторная проверка](SECURITY-REVIEW.md) · [Исходный отчёт](SERVER-REPORT.md)
 
-Для разработки нужны Java 21, Maven 3.9 и PostgreSQL 15 или 16. Не используйте реальные данные. Интерфейс приложения отсутствует. В профиле dev включены Swagger UI, спецификация OpenAPI, две учебные точки и тестовые аккаунты. На текущем компьютере [Swagger](http://127.0.0.1:18080/swagger-ui/index.html) работает на порту 18080.
+Для разработки нужны Java 21, Maven 3.9 и PostgreSQL 15 или 16. Образ приложения использует закреплённый по digest Chainguard JRE 27. Не используйте реальные данные. Интерфейс приложения отсутствует. В профиле dev включены Swagger UI, спецификация OpenAPI, две учебные точки и тестовые аккаунты. На текущем компьютере [Swagger](http://127.0.0.1:18080/swagger-ui/index.html) работает на порту 18080.
 
 ## Новый стенд
 
@@ -11,10 +11,12 @@
 ```powershell
 if (!(Test-Path .env)) {
   function New-DymSecret { [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)) }
-  @("SPRING_PROFILES_ACTIVE=dev","POSTGRES_PASSWORD=$(New-DymSecret)","JWT_SECRET=$(New-DymSecret)","DEMO_PASSWORD=$(New-DymSecret)") | Set-Content .env -Encoding ascii
+  @("SPRING_PROFILES_ACTIVE=dev","POSTGRES_PASSWORD=$(New-DymSecret)","DB_PASSWORD=$(New-DymSecret)","JWT_SECRET=$(New-DymSecret)","DEMO_PASSWORD=$(New-DymSecret)") | Set-Content .env -Encoding ascii
 }
 docker compose up --build -d
 ```
+
+В Compose сервис migrate готовит схему от владельца, затем приложение запускается с правами dymsher_runtime. Для ранее созданного .env добавьте отдельный случайный DB_PASSWORD. Существующую учебную БД с демо-данными не переводите в prod.
 
 Без Docker создайте отдельную базу dymsher с владельцем dymsher. Передайте DB_URL (например, jdbc:postgresql://127.0.0.1:5432/dymsher), DB_USER, DB_PASSWORD, JWT_SECRET (Base64 от 32 случайных байт), DEMO_PASSWORD (12–72 байта) и SPRING_PROFILES_ACTIVE=dev через переменные окружения. Запустите `mvn spring-boot:run`. Стандартный порт 8080, меняется через SERVER_PORT. GET /actuator/health должен показать UP. Для ручной проверки откройте /swagger-ui/index.html. GET /v3/api-docs возвращает JSON.
 
@@ -34,11 +36,18 @@ docker compose up --build -d
 Укажите TEST_DB_URL (JDBC без параметров), TEST_DB_USER и TEST_DB_PASSWORD для отдельной тестовой базы PostgreSQL. Нужны права создать собственную схему. Тесты поднимают сервис на случайном loopback-порту и удаляют свою уникальную схему после прогона. Другие схемы не очищаются.
 
 ```powershell
-mvn -B clean verify jib:buildTar com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:spotbugs
+mvn -B clean verify com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:check
+python3 ops/verify-package.py
+docker build --target verified -t hrverify-app .
+docker save hrverify-app -o target/server.tar
 gitleaks git --log-opts=--all --redact --report-path target/history.json .
 gitleaks dir --redact --report-path target/source.json src
 trivy sbom --format json -o target/sca.json target/classes/META-INF/sbom/application.cdx.json
-trivy image --scanners vuln --pkg-types os --format json -o target/image.json --input target/jib-image.tar
+trivy image --scanners vuln --pkg-types os --format json -o target/image.json --input target/server.tar
+sh ops/check-scans.sh
+python3 ops/verify-runtime.py
 ```
+
+Для скриптов нужны Python 3, sh, jq и Docker Compose v2. Скрипт verify-runtime.py создаёт отдельный проект со случайным именем, учётными данными и временным томом. После проверки он удаляет только этот проект и его том. Проверять следует образ из того же JAR, который прошёл сверку с ведомостью.
 
 Перед clean остановите процесс, использующий target/dymsher.jar. Для пассивной проверки запустите собственный ZAP с локальным прокси 127.0.0.1:18652 и пустой сессией, затем `mvn "-DlocalZap=true" test`. Дождитесь окончания очереди passive scan. Используйте только тестовую БД. Не публикуйте исходную историю HTTP, в ней есть токены и пароли. В evidence оставлены только статусы, адреса без параметров и обезличенные сигналы.

@@ -128,22 +128,22 @@ class Accounts {
                         && input.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length
                                 <= 72);
         db.list("select pg_advisory_xact_lock(hashtextextended(?,0))", address + ip);
+        // Login is identified by the submitted account, never by an optional bearer token.
+        var rows = db.list("select id,password_hash,token_version,status from app_user where email=?",
+                address);
+        if (rows.isEmpty()) org.slf4j.MDC.remove("actor");
+        else org.slf4j.MDC.put("actor", String.valueOf(id(rows.getFirst())));
+        boolean active = !rows.isEmpty() && "ACTIVE".equals(rows.getFirst().get("status"));
         if (!db.list(
                         "select 1 from login_attempt where email=? and ip=? and"
                                 + " occurred_at>now()-interval '15 minutes' offset 4",
                         address,
                         ip)
                 .isEmpty()) throw error(429, "Повторите вход позже");
-        var rows =
-                db.list(
-                        "select id,password_hash,token_version from app_user where email=? and"
-                                + " status='ACTIVE'",
-                        address);
-        if (!rows.isEmpty()) org.slf4j.MDC.put("actor", String.valueOf(id(rows.getFirst())));
         if (!passwords.matches(
                         input.password(),
-                        rows.isEmpty() ? dummy : (String) rows.getFirst().get("password_hash"))
-                || rows.isEmpty()) {
+                        !active ? dummy : (String) rows.getFirst().get("password_hash"))
+                || !active) {
             db.update("insert into login_attempt(email,ip) values(?,?)", address, ip);
             throw error(401, "Вход отклонён");
         }

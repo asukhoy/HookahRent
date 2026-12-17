@@ -101,12 +101,20 @@ final class SecurityConfig {
                                 "UNAUTHORIZED",
                                 "Войдите заново");
         org.springframework.security.web.access.AccessDeniedHandler denied =
-                (req, res, e) ->
-                        writer.write(
+                (req, res, e) -> {
+                    String path = req.getServletPath();
+                    if (path.startsWith("/actuator/") || path.startsWith("/swagger-ui")
+                            || path.startsWith("/v3/api-docs")) {
+                        writer.write(res, org.springframework.http.HttpStatus.NOT_FOUND,
+                                "NOT_FOUND", "Ресурс не найден");
+                        return;
+                    }
+                    writer.write(
                                 res,
                                 org.springframework.http.HttpStatus.FORBIDDEN,
                                 "FORBIDDEN",
                                 "Доступ запрещён");
+                };
         return http.headers(
                         h ->
                                 h.contentSecurityPolicy(

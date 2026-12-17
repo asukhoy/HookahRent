@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     environment:
       POSTGRES_DB: dymsher
       POSTGRES_USER: dymsher
@@ -12,19 +12,41 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+  migrate:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?required}
+      DB_PASSWORD: ${DB_PASSWORD:?separate runtime password required}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+    volumes:
+      - ./ops/bootstrap.sql:/setup/bootstrap.sql:ro
+      - ./ops/runtime-grants.sql:/setup/runtime-grants.sql:ro
+      - ./src/main/resources/schema.sql:/setup/schema.sql:ro
+      - ./src/main/resources/demo-data.sql:/setup/demo-data.sql:ro
+    command:
+      - sh
+      - -ec
+      - |
+        test "$$DB_PASSWORD" != "$$PGPASSWORD" || { echo "Use distinct database passwords" >&2; exit 1; }
+        exec psql -X -h db -U dymsher -d dymsher -f /setup/bootstrap.sql
   app:
     build: .
     environment:
       BIND_ADDRESS: 0.0.0.0
       DB_URL: jdbc:postgresql://db:5432/dymsher
-      DB_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      DB_USER: dymsher_runtime
+      DB_PASSWORD: ${DB_PASSWORD:?required}
+      SPRING_SQL_INIT_MODE: never
       JWT_SECRET: ${JWT_SECRET:?required}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 volumes:
   db-data:

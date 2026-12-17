@@ -67,6 +67,7 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration><includeTools>false</includeTools></configuration>
             </plugin>
             <plugin>
                 <groupId>org.cyclonedx</groupId>
@@ -80,7 +81,7 @@
                 <artifactId>jib-maven-plugin</artifactId>
                 <version>3.4.6</version>
                 <configuration>
-                    <from><image>gcr.io/distroless/java21-debian13@sha256:249e69f52732caa6fe4d316fbad209a624ca9652f9c3f61a0dfc91105bdee0e3</image></from>
+                    <from><image>cgr.dev/chainguard/jre@sha256:c10c2e887cb6348524ed9017cecbaf73819dec8012ca7a05cf7a1eac0e11c73e</image></from>
                     <to><image>dymsher:ek3-local</image></to>
                     <container>
                         <user>10001:10001</user>

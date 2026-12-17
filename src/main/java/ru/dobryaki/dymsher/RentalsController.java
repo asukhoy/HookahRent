@@ -20,7 +20,9 @@ class RentalsController {
     @Operation(
             summary = "Моя история и текущая стоимость",
             tags = {"03 · Клиент"})
-    public Object history() {
+    public Object history(jakarta.servlet.http.HttpServletRequest request) {
+        // History has a fixed ordering and no supported query parameters.
+        Store.check(request.getQueryString() == null || request.getQueryString().isEmpty());
         return service.history();
     }
 

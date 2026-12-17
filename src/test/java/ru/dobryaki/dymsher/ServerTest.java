@@ -92,6 +92,8 @@ class ServerTest {
 
     JsonNode call(int status, String method, String path, String token, Object body)
             throws Exception {
+        if (checkedOperations != null && status == 200 && path.startsWith("admin/"))
+            assertAdminOnly(method, path, body);
         var r = send(method, "/api/" + path, token, body, null);
         assertEquals(status, r.statusCode(), path);
         assertTrue(r.headers().firstValue("X-Request-ID").isPresent());
@@ -454,7 +456,160 @@ class ServerTest {
     org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping mapping;
 
     @Test
+    void historyRejectsUnknownParameters() throws Exception {
+        var rental = book();
+        for (String query : List.of("status=INVALID", "sort=unknown", "other=x")) {
+            var error = call(400, "GET", "rentals?" + query, c, null);
+            assertTrue(error.has("requestId"));
+            assertFalse(error.toString().contains("SQL"));
+        }
+        assertEquals(rental.get("id"), get("rentals", c).get(0).get("id"));
+    }
+
+    @Test
+    void securityLogAttributionAndWarning() throws Exception {
+        db.update("delete from security_event");
+        var logger = (ch.qos.logback.classic.Logger)
+                org.slf4j.LoggerFactory.getLogger(SecurityEvents.class);
+        var events = new ch.qos.logback.core.read.ListAppender<
+                ch.qos.logback.classic.spi.ILoggingEvent>();
+        events.list = new CopyOnWriteArrayList<>();
+        events.start();
+        logger.addAppender(events);
+        try {
+            var reservation = book();
+            long otherId = get("auth/me", other).get("id").asLong();
+            for (int i = 1; i <= 10; i++) {
+                var denied = call(404, "GET", "rentals/" + reservation.get("id"), other, null);
+                awaitEvent(denied);
+                String requestId = denied.get("requestId").asString();
+                assertEquals(1, db.queryForObject(
+                        "select count(*) from security_event where request_id=?::uuid and actor=?"
+                        + " and ip='127.0.0.1' and endpoint='GET /api/rentals/{id}'"
+                        + " and status=404 and at_time is not null",
+                        Integer.class, requestId, Long.toString(otherId)));
+                if (i == 10) {
+                    org.awaitility.Awaitility.await().until(() -> events.list.stream().anyMatch(event ->
+                            event.getLevel() == ch.qos.logback.classic.Level.WARN
+                            && event.getFormattedMessage().contains("request=" + requestId)));
+                } else {
+                    assertTrue(events.list.isEmpty());
+                }
+            }
+            login("client");
+            for (int i = 0; i < 6; i++)
+                awaitEvent(call(i == 5 ? 429 : 401, "POST", "auth/login", null,
+                        Map.of("email", "client@demo.dymsher", "password", "invalid-marker")));
+            assertEquals(List.of(200, 401, 401, 401, 401, 401, 429), db.queryForList(
+                    "select status from security_event where actor=? and endpoint='POST /api/auth/login'"
+                    + " and ip='127.0.0.1' and at_time is not null order by status",
+                    Integer.class, Long.toString(clientId)));
+            awaitEvent(call(401, "POST", "auth/login", c,
+                    Map.of("email", "unknown@example.org", "password", "invalid-marker")));
+            assertEquals(1, db.queryForObject(
+                    "select count(*) from security_event where actor is null and status=401",
+                    Integer.class));
+            var unavailable = new SecurityEvents(new Store(db) {
+                @Override
+                int update(String sql, Object... args) {
+                    throw new IllegalStateException("invalid-marker");
+                }
+            });
+            var response = new org.springframework.mock.web.MockHttpServletResponse();
+            unavailable.doFilter(new org.springframework.mock.web.MockHttpServletRequest(
+                    "POST", "/api/auth/login"), response, (req, res) -> response.setStatus(401));
+            assertEquals(401, response.getStatus());
+            assertTrue(events.list.stream().anyMatch(event ->
+                    event.getLevel() == ch.qos.logback.classic.Level.ERROR
+                    && event.getFormattedMessage().contains("Security event storage unavailable request="
+                            + response.getHeader("X-Request-ID"))));
+            String log = get("admin/security-events", admin).toString() + events.list;
+            for (String marker : List.of(PASSWORD, "invalid-marker", "eyJ",
+                    reservation.get("booking_code").asString()))
+                assertFalse(log.contains(marker));
+        } finally {
+            logger.detachAppender(events);
+            events.stop();
+        }
+    }
+
+    // Run each valid administrator fixture through all three denied roles first.
+    private Set<String> checkedOperations;
+
+    // The filter persists events in finally, after the response may have been flushed.
+    private void awaitEvent(JsonNode error) {
+        org.awaitility.Awaitility.await().pollDelay(java.time.Duration.ZERO)
+                .pollInterval(java.time.Duration.ofMillis(10))
+                .atMost(java.time.Duration.ofSeconds(3)).until(() ->
+                        Boolean.TRUE.equals(db.queryForObject(
+                                "select exists(select from security_event where request_id=?::uuid)",
+                                Boolean.class, error.get("requestId").asString())));
+    }
+
+    private void assertAdminOnly(String method, String path, Object body) throws Exception {
+        long before = db.queryForObject("select count(*) from audit_event", Long.class);
+        for (String token : Arrays.asList(null, c, a)) {
+            int expected = token == null ? 401 : 403;
+            var error = call(expected, method, path, token, body);
+            awaitEvent(error);
+            assertEquals(1, db.queryForObject(
+                    "select count(*) from security_event where request_id=?::uuid and status=?",
+                    Integer.class, error.get("requestId").asString(), expected));
+            assertEquals(before, db.queryForObject("select count(*) from audit_event", Long.class));
+        }
+        var match = mapping.getHandlerMethods().keySet().stream()
+                .filter(info -> info.getMethodsCondition().getMethods().stream()
+                        .anyMatch(m -> m.name().equals(method)))
+                .flatMap(info -> info.getPatternValues().stream())
+                .filter(pattern -> new org.springframework.web.util.pattern.PathPatternParser()
+                        .parse(pattern).matches(org.springframework.http.server.PathContainer
+                                .parsePath("/api/" + path)))
+                .findFirst().orElseThrow();
+        checkedOperations.add(method + " " + match.replaceAll(":[^}]+}", "}"));
+    }
+
+    @Test
+    void allAdminOperationsRequireAdmin() throws Exception {
+        Set<String> expected = new TreeSet<>();
+        var paths = json.readTree(send("GET", "/v3/api-docs", null, null, null).body()).get("paths");
+        for (String path : paths.propertyNames())
+            if (path.startsWith("/api/admin/"))
+                for (String method : paths.get(path).propertyNames())
+                    expected.add(method.toUpperCase(Locale.ROOT) + " " + path);
+        assertEquals(22, expected.size());
+        checkedOperations = new TreeSet<>();
+        try {
+            exerciseCatalog();
+            for (String path : List.of("accounts", "accounts/" + clientId, "points",
+                    "rentals", "disputes", "audit-events", "security-events"))
+                get("admin/" + path, admin);
+            var staff = post("admin/partners", admin, Map.of(
+                    "email", "matrix@demo.dymsher", "password", PASSWORD,
+                    "phone", "+79999990001", "partnerPointCode", A, "reason", "Назначение"));
+            call(200, "PUT", "admin/partners/" + staff.get("id") + "/point", admin,
+                    Map.of("pointCode", B, "reason", "Перевод"));
+            for (String op : List.of("block", "unblock"))
+                post("admin/accounts/" + staff.get("id") + "/" + op, admin, reason);
+            db.update("update app_user set has_debt=true where id=?", clientId);
+            post("admin/accounts/" + clientId + "/debt/clear", admin, reason);
+            var r = active();
+            var d = post("rentals/" + r.get("id") + "/disputes", c, Map.of("description", "Спор"));
+            post("admin/disputes/" + d.get("id") + "/resolve", admin,
+                    Map.of("accepted", false, "reason", "Проверено"));
+            post("admin/rentals/" + r.get("id") + "/close", admin,
+                    Map.of("pointCode", B, "reason", "Возврат"));
+            assertEquals(expected, checkedOperations);
+        } finally {
+            checkedOperations = null;
+        }
+    }
+
+    @Test
     void catalogCrud() throws Exception {
+        exerciseCatalog();
+    }
+
+    private void exerciseCatalog() throws Exception {
         var point =
                 Map.of(
                         "code",

@@ -1,0 +1,3371 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a285cc-bece-7664-9a07-184d425495f5",
+  "CreatedAt": "2026-12-17T20:58:37.646419667Z",
+  "ArtifactID": "sha256:b16a4732470c5691fd7ec35f8f9592cd9e70e05c172e024786bd2b6e5ff5044e",
+  "ArtifactName": "/scan/server.tar",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 296780800,
+    "OS": {
+      "Family": "wolfi",
+      "Name": "20230201"
+    },
+    "ImageID": "sha256:307c97f03d338f939d51d462ecb01d894a37ccd0928a27f766dce547c51b8c16",
+    "DiffIDs": [
+      "sha256:eff9b307b900549be889c59f8143f0837d49f56e39edf6db17313be40d60e2e8",
+      "sha256:729d412da52a2f87e688b9fa1505d508921a6152551c24839014eb736c8fbc47",
+      "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f",
+      "sha256:0ad1d83fe28fca4508eefc417988e128496cb5f8039daa0098038af4ee585da8",
+      "sha256:b5e8af97bd15635bdbe3552a5adac8257e36c979f189b3ec7cdad87d1fcca6a6",
+      "sha256:64d4ba75dca34612344976edbb74325dfa752e9bd1738368a3f87913a7204103",
+      "sha256:b4543157731ffed57e7493117984588e79fed9a6127087be66b6d060cdbe3273",
+      "sha256:35d266bc3d4553d2cbb9fdf38c5a6b34ea8e29f8c136f6b3584468fc1aa6ae5d",
+      "sha256:e21064f4cbffbab605c54ed918fd0363e34f3bace75d79001711edfca71f29a8",
+      "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a",
+      "sha256:f9727f8c8c510683f7cefe0840ba2ac67cb800dc7c33fc0008435750416a652b",
+      "sha256:d65f39ab03157ec6516c1d391053ddcb1d87f58eaf2b4f8d3171b4ff5f1c2592",
+      "sha256:c77a9d36e3f9f678dbb7908dee2efb3b57b1a0d7d525cfdf0d9a4d4b1fbeb44e"
+    ],
+    "RepoTags": [
+      "hrverify-app:latest"
+    ],
+    "Reference": "hrverify-app:latest",
+    "ImageConfig": {
+      "architecture": "arm64",
+      "author": "github.com/chainguard-dev/apko",
+      "created": "2026-12-17T20:58:35.347215388Z",
+      "history": [
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "author": "apko",
+          "created": "2026-12-16T13:46:44Z",
+          "created_by": "apko",
+          "comment": "jre by Chainguard"
+        },
+        {
+          "created": "2026-12-17T20:56:20.707324631Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T20:58:35.347215388Z",
+          "created_by": "ENV BIND_ADDRESS=0.0.0.0",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T20:58:35.347215388Z",
+          "created_by": "USER 10001:10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T20:58:35.347215388Z",
+          "created_by": "EXPOSE 8080/tcp",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T20:58:35.347215388Z",
+          "created_by": "ENTRYPOINT [\"java\" \"-jar\" \"/app/app.jar\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T20:58:35.347215388Z",
+          "created_by": "COPY target/dymsher.jar app.jar # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:eff9b307b900549be889c59f8143f0837d49f56e39edf6db17313be40d60e2e8",
+          "sha256:729d412da52a2f87e688b9fa1505d508921a6152551c24839014eb736c8fbc47",
+          "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f",
+          "sha256:0ad1d83fe28fca4508eefc417988e128496cb5f8039daa0098038af4ee585da8",
+          "sha256:b5e8af97bd15635bdbe3552a5adac8257e36c979f189b3ec7cdad87d1fcca6a6",
+          "sha256:64d4ba75dca34612344976edbb74325dfa752e9bd1738368a3f87913a7204103",
+          "sha256:b4543157731ffed57e7493117984588e79fed9a6127087be66b6d060cdbe3273",
+          "sha256:35d266bc3d4553d2cbb9fdf38c5a6b34ea8e29f8c136f6b3584468fc1aa6ae5d",
+          "sha256:e21064f4cbffbab605c54ed918fd0363e34f3bace75d79001711edfca71f29a8",
+          "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a",
+          "sha256:f9727f8c8c510683f7cefe0840ba2ac67cb800dc7c33fc0008435750416a652b",
+          "sha256:d65f39ab03157ec6516c1d391053ddcb1d87f58eaf2b4f8d3171b4ff5f1c2592",
+          "sha256:c77a9d36e3f9f678dbb7908dee2efb3b57b1a0d7d525cfdf0d9a4d4b1fbeb44e"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "java",
+          "-jar",
+          "/app/app.jar"
+        ],
+        "Env": [
+          "JAVA_HOME=/usr/lib/jvm/default-jvm",
+          "LANG=en_US.UTF-8",
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/sbin:/sbin:/bin",
+          "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt",
+          "BIND_ADDRESS=0.0.0.0"
+        ],
+        "Labels": {
+          "dev.chainguard.image.title": "jre",
+          "dev.chainguard.package.main": "",
+          "org.opencontainers.image.authors": "Chainguard Team https://www.chainguard.dev/",
+          "org.opencontainers.image.created": "2026-12-16T13:46:44Z",
+          "org.opencontainers.image.source": "https://github.com/chainguard-images/images/tree/main/images/jre",
+          "org.opencontainers.image.title": "jre",
+          "org.opencontainers.image.url": "https://images.chainguard.dev/directory/image/jre/overview",
+          "org.opencontainers.image.vendor": "Chainguard"
+        },
+        "User": "10001:10001",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        }
+      }
+    },
+    "Layers": [
+      {
+        "Size": 197858816,
+        "Digest": "sha256:f5dd5177ba4882f04e1eb231e57e945a3a8dd58ddf44ac474ff6c2961dc7bb97",
+        "DiffID": "sha256:eff9b307b900549be889c59f8143f0837d49f56e39edf6db17313be40d60e2e8"
+      },
+      {
+        "Size": 18674688,
+        "Digest": "sha256:de5ce342becaf7237fd242e8dc7eae3a5f29bb33c6818d5f7c5c4f5993eeb040",
+        "DiffID": "sha256:729d412da52a2f87e688b9fa1505d508921a6152551c24839014eb736c8fbc47"
+      },
+      {
+        "Size": 13010944,
+        "Digest": "sha256:336ea2f4e784fb32ac78e87fcb59538884eeb3eb63c59838191cd4b2498b3ce6",
+        "DiffID": "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f"
+      },
+      {
+        "Size": 5276160,
+        "Digest": "sha256:4301d12819c8eb52db526cce576c6a315bb208f4cf35b9a010cbabc9e62970c2",
+        "DiffID": "sha256:0ad1d83fe28fca4508eefc417988e128496cb5f8039daa0098038af4ee585da8"
+      },
+      {
+        "Size": 3853824,
+        "Digest": "sha256:7a8029fd7cd5e0f74051981064eb253d9fb8e353b285beb7527dd3bb70d1a57c",
+        "DiffID": "sha256:b5e8af97bd15635bdbe3552a5adac8257e36c979f189b3ec7cdad87d1fcca6a6"
+      },
+      {
+        "Size": 3800576,
+        "Digest": "sha256:0ae28e9ba4b4236e3d7612affdb75e0fa7ffe97b1891f1eb51e4d7512d4383ee",
+        "DiffID": "sha256:64d4ba75dca34612344976edbb74325dfa752e9bd1738368a3f87913a7204103"
+      },
+      {
+        "Size": 2873344,
+        "Digest": "sha256:9699186b4cce5af8a0c204df7507f881dc5199b01999150b6782a025ebdd3862",
+        "DiffID": "sha256:b4543157731ffed57e7493117984588e79fed9a6127087be66b6d060cdbe3273"
+      },
+      {
+        "Size": 2778112,
+        "Digest": "sha256:2c2832438a5141683710114f21ba8108fff6c24eaf28e76e767be50312dd8171",
+        "DiffID": "sha256:35d266bc3d4553d2cbb9fdf38c5a6b34ea8e29f8c136f6b3584468fc1aa6ae5d"
+      },
+      {
+        "Size": 1949184,
+        "Digest": "sha256:32ac05a81dfdbab46d9390ba341112e9bc373e009bcd6b2837068b7d21eba4fd",
+        "DiffID": "sha256:e21064f4cbffbab605c54ed918fd0363e34f3bace75d79001711edfca71f29a8"
+      },
+      {
+        "Size": 8834560,
+        "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+        "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+      },
+      {
+        "Size": 273408,
+        "Digest": "sha256:60526375b1dc4b12129b2a8c75bd338430f0c7c738e60b5246eced52e00451e8",
+        "DiffID": "sha256:f9727f8c8c510683f7cefe0840ba2ac67cb800dc7c33fc0008435750416a652b"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:a62904343f851818a9c7509651fc29e48f01139dce72ce33feb78632a7c17a63",
+        "DiffID": "sha256:d65f39ab03157ec6516c1d391053ddcb1d87f58eaf2b4f8d3171b4ff5f1c2592"
+      },
+      {
+        "Size": 37595648,
+        "Digest": "sha256:6d10ac8d83b948065a695e0c48eba9a92340419d92c6398d557e6a3d8877edbe",
+        "DiffID": "sha256:c77a9d36e3f9f678dbb7908dee2efb3b57b1a0d7d525cfdf0d9a4d4b1fbeb44e"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "/scan/server.tar (wolfi 20230201)",
+      "Class": "os-pkgs",
+      "Type": "wolfi",
+      "Packages": [
+        {
+          "ID": "PQC-MLDSA@1-r0",
+          "Name": "PQC-MLDSA",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/pqc-mldsa@1-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "3a97dd3f43ca3c57"
+          },
+          "Version": "1-r0",
+          "Arch": "aarch64",
+          "SrcName": "PQC-MLDSA",
+          "SrcVersion": "1-r0",
+          "Licenses": [
+            "NIST-PD"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:6a6cab00e5e8a239d9f6fdd71f6c29897f0e5fa1",
+          "Digests": [
+            {
+              "Digest": "sha1:6a6cab00e5e8a239d9f6fdd71f6c29897f0e5fa1",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "var/lib/db/sbom/PQC-MLDSA-1-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "PQC-MLKEM@1-r0",
+          "Name": "PQC-MLKEM",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/pqc-mlkem@1-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "ce02afd43624675f"
+          },
+          "Version": "1-r0",
+          "Arch": "aarch64",
+          "SrcName": "PQC-MLKEM",
+          "SrcVersion": "1-r0",
+          "Licenses": [
+            "NIST-PD"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:df5f5c21e4a06c3b48086d005e85a7508707ddcb",
+          "Digests": [
+            {
+              "Digest": "sha1:df5f5c21e4a06c3b48086d005e85a7508707ddcb",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "var/lib/db/sbom/PQC-MLKEM-1-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "PQC-SLHDSA@1-r0",
+          "Name": "PQC-SLHDSA",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/pqc-slhdsa@1-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "a6ad8639543086c8"
+          },
+          "Version": "1-r0",
+          "Arch": "aarch64",
+          "SrcName": "PQC-SLHDSA",
+          "SrcVersion": "1-r0",
+          "Licenses": [
+            "NIST-PD"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:b28eae08ac846fbbbed37390986a8db2ca359b56",
+          "Digests": [
+            {
+              "Digest": "sha1:b28eae08ac846fbbbed37390986a8db2ca359b56",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "var/lib/db/sbom/PQC-SLHDSA-1-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alsa-lib@1.2.16.1-r6",
+          "Name": "alsa-lib",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/alsa-lib@1.2.16.1-r6?arch=aarch64\u0026distro=20230201",
+            "UID": "175749fbc4873f41"
+          },
+          "Version": "1.2.16.1-r6",
+          "Arch": "aarch64",
+          "SrcName": "alsa-lib",
+          "SrcVersion": "1.2.16.1-r6",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:32ac05a81dfdbab46d9390ba341112e9bc373e009bcd6b2837068b7d21eba4fd",
+            "DiffID": "sha256:e21064f4cbffbab605c54ed918fd0363e34f3bace75d79001711edfca71f29a8"
+          },
+          "Digest": "sha1:ef4e66967dc61274de6d46a8fe9e983f8b1c6ab2",
+          "Digests": [
+            {
+              "Digest": "sha1:ef4e66967dc61274de6d46a8fe9e983f8b1c6ab2",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/aserver",
+            "usr/lib/libasound.so.2",
+            "usr/lib/libasound.so.2.0.0",
+            "usr/lib/libatopology.so.2",
+            "usr/lib/libatopology.so.2.0.0",
+            "usr/share/alsa/alsa.conf",
+            "usr/share/alsa/cards/AACI.conf",
+            "usr/share/alsa/cards/ATIIXP-MODEM.conf",
+            "usr/share/alsa/cards/ATIIXP-SPDMA.conf",
+            "usr/share/alsa/cards/ATIIXP.conf",
+            "usr/share/alsa/cards/AU8810.conf",
+            "usr/share/alsa/cards/AU8820.conf",
+            "usr/share/alsa/cards/AU8830.conf",
+            "usr/share/alsa/cards/Audigy.conf",
+            "usr/share/alsa/cards/Audigy2.conf",
+            "usr/share/alsa/cards/Aureon51.conf",
+            "usr/share/alsa/cards/Aureon71.conf",
+            "usr/share/alsa/cards/CA0106.conf",
+            "usr/share/alsa/cards/CMI8338-SWIEC.conf",
+            "usr/share/alsa/cards/CMI8338.conf",
+            "usr/share/alsa/cards/CMI8738-MC6.conf",
+            "usr/share/alsa/cards/CMI8738-MC8.conf",
+            "usr/share/alsa/cards/CMI8788.conf",
+            "usr/share/alsa/cards/CS46xx.conf",
+            "usr/share/alsa/cards/EMU10K1.conf",
+            "usr/share/alsa/cards/EMU10K1X.conf",
+            "usr/share/alsa/cards/ENS1370.conf",
+            "usr/share/alsa/cards/ENS1371.conf",
+            "usr/share/alsa/cards/ES1968.conf",
+            "usr/share/alsa/cards/Echo_Echo3G.conf",
+            "usr/share/alsa/cards/FM801.conf",
+            "usr/share/alsa/cards/FWSpeakers.conf",
+            "usr/share/alsa/cards/FireWave.conf",
+            "usr/share/alsa/cards/GUS.conf",
+            "usr/share/alsa/cards/HDA-Intel.conf",
+            "usr/share/alsa/cards/HdmiLpeAudio.conf",
+            "usr/share/alsa/cards/ICE1712.conf",
+            "usr/share/alsa/cards/ICE1724.conf",
+            "usr/share/alsa/cards/ICH-MODEM.conf",
+            "usr/share/alsa/cards/ICH.conf",
+            "usr/share/alsa/cards/ICH4.conf",
+            "usr/share/alsa/cards/Loopback.conf",
+            "usr/share/alsa/cards/Maestro3.conf",
+            "usr/share/alsa/cards/NFORCE.conf",
+            "usr/share/alsa/cards/PC-Speaker.conf",
+            "usr/share/alsa/cards/PMac.conf",
+            "usr/share/alsa/cards/PMacToonie.conf",
+            "usr/share/alsa/cards/PS3.conf",
+            "usr/share/alsa/cards/RME9636.conf",
+            "usr/share/alsa/cards/RME9652.conf",
+            "usr/share/alsa/cards/SB-XFi.conf",
+            "usr/share/alsa/cards/SI7018.conf",
+            "usr/share/alsa/cards/TRID4DWAVENX.conf",
+            "usr/share/alsa/cards/USB-Audio.conf",
+            "usr/share/alsa/cards/VIA686A.conf",
+            "usr/share/alsa/cards/VIA8233.conf",
+            "usr/share/alsa/cards/VIA8233A.conf",
+            "usr/share/alsa/cards/VIA8237.conf",
+            "usr/share/alsa/cards/VX222.conf",
+            "usr/share/alsa/cards/VXPocket.conf",
+            "usr/share/alsa/cards/VXPocket440.conf",
+            "usr/share/alsa/cards/YMF744.conf",
+            "usr/share/alsa/cards/aliases.conf",
+            "usr/share/alsa/cards/pistachio-card.conf",
+            "usr/share/alsa/cards/vc4-hdmi.conf",
+            "usr/share/alsa/ctl/default.conf",
+            "usr/share/alsa/pcm/center_lfe.conf",
+            "usr/share/alsa/pcm/default.conf",
+            "usr/share/alsa/pcm/dmix.conf",
+            "usr/share/alsa/pcm/dpl.conf",
+            "usr/share/alsa/pcm/dsnoop.conf",
+            "usr/share/alsa/pcm/front.conf",
+            "usr/share/alsa/pcm/hdmi.conf",
+            "usr/share/alsa/pcm/iec958.conf",
+            "usr/share/alsa/pcm/modem.conf",
+            "usr/share/alsa/pcm/rear.conf",
+            "usr/share/alsa/pcm/side.conf",
+            "usr/share/alsa/pcm/surround21.conf",
+            "usr/share/alsa/pcm/surround40.conf",
+            "usr/share/alsa/pcm/surround41.conf",
+            "usr/share/alsa/pcm/surround50.conf",
+            "usr/share/alsa/pcm/surround51.conf",
+            "usr/share/alsa/pcm/surround71.conf",
+            "var/lib/db/sbom/alsa-lib-1.2.16.1-r6.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ca-certificates@20261118-r0",
+          "Name": "ca-certificates",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/ca-certificates@20261118-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "f0a61253191fa163"
+          },
+          "Version": "20261118-r0",
+          "Arch": "aarch64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261118-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "openssl-4.0-libcrypto@4.0.4-r5",
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:78c875136b23c2ca148d3b7533f7a688713953c3",
+          "Digests": [
+            {
+              "Digest": "sha1:78c875136b23c2ca148d3b7533f7a688713953c3",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ca-certificates.conf",
+            "etc/apk/protected_paths.d/ca-certificates.list",
+            "etc/ca-certificates/update.d/certhash",
+            "usr/bin/c_rehash",
+            "usr/bin/update-ca-certificates",
+            "usr/share/ca-certificates/mozilla/ACCVRAIZ1.crt",
+            "usr/share/ca-certificates/mozilla/AC_RAIZ_FNMT-RCM.crt",
+            "usr/share/ca-certificates/mozilla/AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.crt",
+            "usr/share/ca-certificates/mozilla/ANF_Secure_Server_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/Actalis_Authentication_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_1.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_2.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_3.crt",
+            "usr/share/ca-certificates/mozilla/Amazon_Root_CA_4.crt",
+            "usr/share/ca-certificates/mozilla/Atos_TrustedRoot_Root_CA_ECC_TLS_2021.crt",
+            "usr/share/ca-certificates/mozilla/Atos_TrustedRoot_Root_CA_RSA_TLS_2021.crt",
+            "usr/share/ca-certificates/mozilla/Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.crt",
+            "usr/share/ca-certificates/mozilla/BJCA_Global_Root_CA1.crt",
+            "usr/share/ca-certificates/mozilla/BJCA_Global_Root_CA2.crt",
+            "usr/share/ca-certificates/mozilla/CA_Disig_Root_R2.crt",
+            "usr/share/ca-certificates/mozilla/CFCA_EV_ROOT.crt",
+            "usr/share/ca-certificates/mozilla/COMODO_ECC_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/COMODO_RSA_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/Certainly_Root_E1.crt",
+            "usr/share/ca-certificates/mozilla/Certainly_Root_R1.crt",
+            "usr/share/ca-certificates/mozilla/Certum_EC-384_CA.crt",
+            "usr/share/ca-certificates/mozilla/Certum_Trusted_Network_CA.crt",
+            "usr/share/ca-certificates/mozilla/Certum_Trusted_Network_CA_2.crt",
+            "usr/share/ca-certificates/mozilla/Certum_Trusted_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_BR_Root_CA_1_2020.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_BR_Root_CA_2_2023.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_EV_Root_CA_1_2020.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_EV_Root_CA_2_2023.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_Root_Class_3_CA_2_2009.crt",
+            "usr/share/ca-certificates/mozilla/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_G2.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_G3.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Global_Root_G2.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Global_Root_G3.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_TLS_ECC_P384_Root_G5.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_TLS_RSA4096_Root_G5.crt",
+            "usr/share/ca-certificates/mozilla/DigiCert_Trusted_Root_G4.crt",
+            "usr/share/ca-certificates/mozilla/GDCA_TrustAUTH_R5_ROOT.crt",
+            "usr/share/ca-certificates/mozilla/GTS_Root_R1.crt",
+            "usr/share/ca-certificates/mozilla/GTS_Root_R3.crt",
+            "usr/share/ca-certificates/mozilla/GTS_Root_R4.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_ECC_Root_CA_-_R4.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_ECC_Root_CA_-_R5.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R3.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R6.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_E46.crt",
+            "usr/share/ca-certificates/mozilla/GlobalSign_Root_R46.crt",
+            "usr/share/ca-certificates/mozilla/Go_Daddy_Root_Certificate_Authority_-_G2.crt",
+            "usr/share/ca-certificates/mozilla/HARICA_TLS_ECC_Root_CA_2021.crt",
+            "usr/share/ca-certificates/mozilla/HARICA_TLS_RSA_Root_CA_2021.crt",
+            "usr/share/ca-certificates/mozilla/Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.crt",
+            "usr/share/ca-certificates/mozilla/Hellenic_Academic_and_Research_Institutions_RootCA_2015.crt",
+            "usr/share/ca-certificates/mozilla/HiPKI_Root_CA_-_G1.crt",
+            "usr/share/ca-certificates/mozilla/Hongkong_Post_Root_CA_3.crt",
+            "usr/share/ca-certificates/mozilla/ISRG_Root_X1.crt",
+            "usr/share/ca-certificates/mozilla/ISRG_Root_X2.crt",
+            "usr/share/ca-certificates/mozilla/IdenTrust_Commercial_Root_CA_1.crt",
+            "usr/share/ca-certificates/mozilla/IdenTrust_Public_Sector_Root_CA_1.crt",
+            "usr/share/ca-certificates/mozilla/Izenpe.com.crt",
+            "usr/share/ca-certificates/mozilla/Microsec_e-Szigno_Root_CA_2009.crt",
+            "usr/share/ca-certificates/mozilla/Microsoft_ECC_Root_Certificate_Authority_2017.crt",
+            "usr/share/ca-certificates/mozilla/Microsoft_RSA_Root_Certificate_Authority_2017.crt",
+            "usr/share/ca-certificates/mozilla/NAVER_Global_Root_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/NetLock_Arany_=Class_Gold=_Főtanúsítvány.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_Server_Root_ECC_G1.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_Server_Root_RSA_G1.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_WISeKey_Global_Root_GB_CA.crt",
+            "usr/share/ca-certificates/mozilla/OISTE_WISeKey_Global_Root_GC_CA.crt",
+            "usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_2_G3.crt",
+            "usr/share/ca-certificates/mozilla/SECOM_TLS_ECC_Root_CA_2024.crt",
+            "usr/share/ca-certificates/mozilla/SECOM_TLS_RSA_Root_CA_2024.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_EV_Root_Certification_Authority_ECC.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_EV_Root_Certification_Authority_RSA_R2.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_Root_Certification_Authority_ECC.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_Root_Certification_Authority_RSA.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_TLS_ECC_Root_CA_2022.crt",
+            "usr/share/ca-certificates/mozilla/SSL.com_TLS_RSA_Root_CA_2022.crt",
+            "usr/share/ca-certificates/mozilla/SZAFIR_ROOT_CA2.crt",
+            "usr/share/ca-certificates/mozilla/Sectigo_Public_Server_Authentication_Root_E46.crt",
+            "usr/share/ca-certificates/mozilla/Sectigo_Public_Server_Authentication_Root_R46.crt",
+            "usr/share/ca-certificates/mozilla/SecureSign_Root_CA14.crt",
+            "usr/share/ca-certificates/mozilla/SecureSign_Root_CA15.crt",
+            "usr/share/ca-certificates/mozilla/Security_Communication_ECC_RootCA1.crt",
+            "usr/share/ca-certificates/mozilla/Security_Communication_RootCA2.crt",
+            "usr/share/ca-certificates/mozilla/Starfield_Root_Certificate_Authority_-_G2.crt",
+            "usr/share/ca-certificates/mozilla/Starfield_Services_Root_Certificate_Authority_-_G2.crt",
+            "usr/share/ca-certificates/mozilla/SwissSign_RSA_TLS_Root_CA_2022_-_1.crt",
+            "usr/share/ca-certificates/mozilla/T-TeleSec_GlobalRoot_Class_2.crt",
+            "usr/share/ca-certificates/mozilla/T-TeleSec_GlobalRoot_Class_3.crt",
+            "usr/share/ca-certificates/mozilla/TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.crt",
+            "usr/share/ca-certificates/mozilla/TWCA_CYBER_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TWCA_Global_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TWCA_Root_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/Telekom_Security_TLS_ECC_Root_2020.crt",
+            "usr/share/ca-certificates/mozilla/Telekom_Security_TLS_RSA_Root_2023.crt",
+            "usr/share/ca-certificates/mozilla/Telia_EC_TLS_Root_CA_v3.crt",
+            "usr/share/ca-certificates/mozilla/Telia_RSA_TLS_Root_CA_v3.crt",
+            "usr/share/ca-certificates/mozilla/Telia_Root_CA_v2.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_Global_Root_CA_G3.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_Global_Root_CA_G4.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_TLS_ECC_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TrustAsia_TLS_RSA_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/TunTrust_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/UCA_Extended_Validation_Root.crt",
+            "usr/share/ca-certificates/mozilla/UCA_Global_G2_Root.crt",
+            "usr/share/ca-certificates/mozilla/USERTrust_ECC_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/USERTrust_RSA_Certification_Authority.crt",
+            "usr/share/ca-certificates/mozilla/certSIGN_Root_CA_G2.crt",
+            "usr/share/ca-certificates/mozilla/e-Szigno_Root_CA_2017.crt",
+            "usr/share/ca-certificates/mozilla/e-Szigno_TLS_Root_CA_2023.crt",
+            "usr/share/ca-certificates/mozilla/vTrus_ECC_Root_CA.crt",
+            "usr/share/ca-certificates/mozilla/vTrus_Root_CA.crt",
+            "var/lib/db/sbom/ca-certificates-20261118-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ca-certificates-bundle@20261118-r0",
+          "Name": "ca-certificates-bundle",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "a55656331605ac89"
+          },
+          "Version": "20261118-r0",
+          "Arch": "aarch64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261118-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:0a4e7321c07d4c1e132c344c5185b5bd45da7826",
+          "Digests": [
+            {
+              "Digest": "sha1:0a4e7321c07d4c1e132c344c5185b5bd45da7826",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/pki/tls/certs/ca-bundle.crt",
+            "etc/ssl/cert.pem",
+            "etc/ssl/certs/ca-bundle.crt",
+            "etc/ssl/certs/ca-certificates.crt",
+            "var/lib/db/sbom/ca-certificates-bundle-20261118-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "fontconfig-config@2.18.4-r0",
+          "Name": "fontconfig-config",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/fontconfig-config@2.18.4-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "8ee1bdf1b9aa2fb9"
+          },
+          "Version": "2.18.4-r0",
+          "Arch": "aarch64",
+          "SrcName": "fontconfig",
+          "SrcVersion": "2.18.4-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:35a8ee2e0771b1c775c9dd2e238488641e486359",
+          "Digests": [
+            {
+              "Digest": "sha1:35a8ee2e0771b1c775c9dd2e238488641e486359",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/fonts/fonts.conf",
+            "etc/fonts/conf.d/10-hinting-slight.conf",
+            "etc/fonts/conf.d/10-scale-bitmap-fonts.conf",
+            "etc/fonts/conf.d/10-sub-pixel-none.conf",
+            "etc/fonts/conf.d/10-yes-antialias.conf",
+            "etc/fonts/conf.d/11-lcdfilter-default.conf",
+            "etc/fonts/conf.d/20-unhint-small-vera.conf",
+            "etc/fonts/conf.d/30-metric-aliases.conf",
+            "etc/fonts/conf.d/40-nonlatin.conf",
+            "etc/fonts/conf.d/45-generic.conf",
+            "etc/fonts/conf.d/45-latin.conf",
+            "etc/fonts/conf.d/48-guessfamily.conf",
+            "etc/fonts/conf.d/48-spacing.conf",
+            "etc/fonts/conf.d/49-sansserif.conf",
+            "etc/fonts/conf.d/50-user.conf",
+            "etc/fonts/conf.d/51-local.conf",
+            "etc/fonts/conf.d/60-generic.conf",
+            "etc/fonts/conf.d/60-latin.conf",
+            "etc/fonts/conf.d/65-fonts-persian.conf",
+            "etc/fonts/conf.d/65-nonlatin.conf",
+            "etc/fonts/conf.d/69-unifont.conf",
+            "etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf",
+            "etc/fonts/conf.d/80-delicious.conf",
+            "etc/fonts/conf.d/90-synthetic.conf",
+            "etc/fonts/conf.d/README",
+            "usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf",
+            "usr/share/fontconfig/conf.avail/09-autohint-if-no-hinting.conf",
+            "usr/share/fontconfig/conf.avail/10-autohint.conf",
+            "usr/share/fontconfig/conf.avail/10-hinting-full.conf",
+            "usr/share/fontconfig/conf.avail/10-hinting-medium.conf",
+            "usr/share/fontconfig/conf.avail/10-hinting-none.conf",
+            "usr/share/fontconfig/conf.avail/10-hinting-slight.conf",
+            "usr/share/fontconfig/conf.avail/10-no-antialias.conf",
+            "usr/share/fontconfig/conf.avail/10-scale-bitmap-fonts.conf",
+            "usr/share/fontconfig/conf.avail/10-sub-pixel-bgr.conf",
+            "usr/share/fontconfig/conf.avail/10-sub-pixel-none.conf",
+            "usr/share/fontconfig/conf.avail/10-sub-pixel-rgb.conf",
+            "usr/share/fontconfig/conf.avail/10-sub-pixel-vbgr.conf",
+            "usr/share/fontconfig/conf.avail/10-sub-pixel-vrgb.conf",
+            "usr/share/fontconfig/conf.avail/10-unhinted.conf",
+            "usr/share/fontconfig/conf.avail/10-yes-antialias.conf",
+            "usr/share/fontconfig/conf.avail/11-lcdfilter-default.conf",
+            "usr/share/fontconfig/conf.avail/11-lcdfilter-legacy.conf",
+            "usr/share/fontconfig/conf.avail/11-lcdfilter-light.conf",
+            "usr/share/fontconfig/conf.avail/11-lcdfilter-none.conf",
+            "usr/share/fontconfig/conf.avail/20-unhint-small-vera.conf",
+            "usr/share/fontconfig/conf.avail/25-unhint-nonlatin.conf",
+            "usr/share/fontconfig/conf.avail/30-metric-aliases.conf",
+            "usr/share/fontconfig/conf.avail/35-lang-normalize.conf",
+            "usr/share/fontconfig/conf.avail/40-nonlatin.conf",
+            "usr/share/fontconfig/conf.avail/45-generic.conf",
+            "usr/share/fontconfig/conf.avail/45-latin.conf",
+            "usr/share/fontconfig/conf.avail/48-guessfamily.conf",
+            "usr/share/fontconfig/conf.avail/48-spacing.conf",
+            "usr/share/fontconfig/conf.avail/49-sansserif.conf",
+            "usr/share/fontconfig/conf.avail/50-user.conf",
+            "usr/share/fontconfig/conf.avail/51-local.conf",
+            "usr/share/fontconfig/conf.avail/60-generic.conf",
+            "usr/share/fontconfig/conf.avail/60-latin.conf",
+            "usr/share/fontconfig/conf.avail/65-fonts-persian.conf",
+            "usr/share/fontconfig/conf.avail/65-khmer.conf",
+            "usr/share/fontconfig/conf.avail/65-nonlatin.conf",
+            "usr/share/fontconfig/conf.avail/69-unifont.conf",
+            "usr/share/fontconfig/conf.avail/70-no-bitmaps-and-emoji.conf",
+            "usr/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf",
+            "usr/share/fontconfig/conf.avail/70-no-bitmaps.conf",
+            "usr/share/fontconfig/conf.avail/70-yes-bitmaps.conf",
+            "usr/share/fontconfig/conf.avail/80-delicious.conf",
+            "usr/share/fontconfig/conf.avail/90-synthetic.conf",
+            "usr/share/gettext/its/fontconfig.its",
+            "usr/share/gettext/its/fontconfig.loc",
+            "usr/share/xml/fontconfig/fonts.dtd",
+            "var/lib/db/sbom/fontconfig-config-2.18.4-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "freetype@2.15.0-r0",
+          "Name": "freetype",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/freetype@2.15.0-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "983e87e70a27b985"
+          },
+          "Version": "2.15.0-r0",
+          "Arch": "aarch64",
+          "SrcName": "freetype",
+          "SrcVersion": "2.15.0-r0",
+          "Licenses": [
+            "FTL",
+            "GPL-2.0-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libbrotlidec1@1.2.1-r4",
+            "libbz2-1@1.0.8-r31",
+            "libpng16-16@1.6.59-r3",
+            "zlib@1.4-r1"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:a41a15e080eb2c78916dbce6c598ae497d831049",
+          "Digests": [
+            {
+              "Digest": "sha1:a41a15e080eb2c78916dbce6c598ae497d831049",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libfreetype.so.6",
+            "usr/lib/libfreetype.so.6.20.7",
+            "var/lib/db/sbom/freetype-2.15.0-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "giflib@6.1.3-r5",
+          "Name": "giflib",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/giflib@6.1.3-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "ba2389aa57f1a673"
+          },
+          "Version": "6.1.3-r5",
+          "Arch": "aarch64",
+          "SrcName": "giflib",
+          "SrcVersion": "6.1.3-r5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:04c9054b968fa0c5e2fd17a9373f545113648414",
+          "Digests": [
+            {
+              "Digest": "sha1:04c9054b968fa0c5e2fd17a9373f545113648414",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libgif.so.7",
+            "usr/lib/libgif.so.7.2.0",
+            "usr/share/doc/giflib/html/gif2rgb.html",
+            "usr/share/doc/giflib/html/gif_lib.html",
+            "usr/share/doc/giflib/html/gifbg.html",
+            "usr/share/doc/giflib/html/gifbuild.html",
+            "usr/share/doc/giflib/html/gifclrmp.html",
+            "usr/share/doc/giflib/html/gifcolor.html",
+            "usr/share/doc/giflib/html/gifecho.html",
+            "usr/share/doc/giflib/html/giffilter.html",
+            "usr/share/doc/giflib/html/giffix.html",
+            "usr/share/doc/giflib/html/gifhisto.html",
+            "usr/share/doc/giflib/html/gifinto.html",
+            "usr/share/doc/giflib/html/giflib-logo.gif",
+            "usr/share/doc/giflib/html/giflib.html",
+            "usr/share/doc/giflib/html/gifsponge.html",
+            "usr/share/doc/giflib/html/giftext.html",
+            "usr/share/doc/giflib/html/giftool.html",
+            "usr/share/doc/giflib/html/gifwedge.html",
+            "usr/share/doc/giflib/html/index.html",
+            "usr/share/doc/giflib/html/intro.html",
+            "var/lib/db/sbom/giflib-6.1.3-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "glibc-2.44@2.44-r35",
+          "Name": "glibc-2.44",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/glibc-2.44@2.44-r35?arch=aarch64\u0026distro=20230201",
+            "UID": "61b52e154ca7cbf7"
+          },
+          "Version": "2.44-r35",
+          "Arch": "aarch64",
+          "SrcName": "glibc-2.44",
+          "SrcVersion": "2.44-r35",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44-locale-posix@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libgcc@16.2.0-r5",
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:336ea2f4e784fb32ac78e87fcb59538884eeb3eb63c59838191cd4b2498b3ce6",
+            "DiffID": "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f"
+          },
+          "Digest": "sha1:1da7db47132e8524f26e25fd2bd0bbd2aa709fb9",
+          "Digests": [
+            {
+              "Digest": "sha1:1da7db47132e8524f26e25fd2bd0bbd2aa709fb9",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/rpc",
+            "etc/apk/commit_hooks.d/ldconfig-commit.sh",
+            "usr/bin/ld.so",
+            "usr/bin/ldconfig",
+            "usr/lib/libBrokenLocale.so.1",
+            "usr/lib/libanl.so.1",
+            "usr/lib/libc.so.6",
+            "usr/lib/libc_malloc_debug.so.0",
+            "usr/lib/libdl.so.2",
+            "usr/lib/libm.so.6",
+            "usr/lib/libmemusage.so",
+            "usr/lib/libmvec.so.1",
+            "usr/lib/libnsl.so.1",
+            "usr/lib/libnss_compat.so.2",
+            "usr/lib/libnss_dns.so.2",
+            "usr/lib/libnss_files.so.2",
+            "usr/lib/libpthread.so.0",
+            "usr/lib/libresolv.so.2",
+            "usr/lib/librt.so.1",
+            "usr/lib/libthread_db.so.1",
+            "usr/lib/libutil.so.1",
+            "var/lib/db/sbom/glibc-2.44-2.44-r35.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "glibc-2.44-locale-en@2.44-r35",
+          "Name": "glibc-2.44-locale-en",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/glibc-2.44-locale-en@2.44-r35?arch=aarch64\u0026distro=20230201",
+            "UID": "ad526df496d4b8f9"
+          },
+          "Version": "2.44-r35",
+          "Arch": "aarch64",
+          "SrcName": "glibc-2.44",
+          "SrcVersion": "2.44-r35",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:336ea2f4e784fb32ac78e87fcb59538884eeb3eb63c59838191cd4b2498b3ce6",
+            "DiffID": "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f"
+          },
+          "Digest": "sha1:6ad5b929ecb2d4192e413295e1a0c3dd2aa23263",
+          "Digests": [
+            {
+              "Digest": "sha1:6ad5b929ecb2d4192e413295e1a0c3dd2aa23263",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/locale/en_AG/LC_ADDRESS",
+            "usr/lib/locale/en_AG/LC_COLLATE",
+            "usr/lib/locale/en_AG/LC_CTYPE",
+            "usr/lib/locale/en_AG/LC_IDENTIFICATION",
+            "usr/lib/locale/en_AG/LC_MEASUREMENT",
+            "usr/lib/locale/en_AG/LC_MONETARY",
+            "usr/lib/locale/en_AG/LC_NAME",
+            "usr/lib/locale/en_AG/LC_NUMERIC",
+            "usr/lib/locale/en_AG/LC_PAPER",
+            "usr/lib/locale/en_AG/LC_TELEPHONE",
+            "usr/lib/locale/en_AG/LC_TIME",
+            "usr/lib/locale/en_AG/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_AU/LC_ADDRESS",
+            "usr/lib/locale/en_AU/LC_COLLATE",
+            "usr/lib/locale/en_AU/LC_CTYPE",
+            "usr/lib/locale/en_AU/LC_IDENTIFICATION",
+            "usr/lib/locale/en_AU/LC_MEASUREMENT",
+            "usr/lib/locale/en_AU/LC_MONETARY",
+            "usr/lib/locale/en_AU/LC_NAME",
+            "usr/lib/locale/en_AU/LC_NUMERIC",
+            "usr/lib/locale/en_AU/LC_PAPER",
+            "usr/lib/locale/en_AU/LC_TELEPHONE",
+            "usr/lib/locale/en_AU/LC_TIME",
+            "usr/lib/locale/en_AU/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_AU.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_AU.utf8/LC_COLLATE",
+            "usr/lib/locale/en_AU.utf8/LC_CTYPE",
+            "usr/lib/locale/en_AU.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_AU.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_AU.utf8/LC_MONETARY",
+            "usr/lib/locale/en_AU.utf8/LC_NAME",
+            "usr/lib/locale/en_AU.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_AU.utf8/LC_PAPER",
+            "usr/lib/locale/en_AU.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_AU.utf8/LC_TIME",
+            "usr/lib/locale/en_AU.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_BW/LC_ADDRESS",
+            "usr/lib/locale/en_BW/LC_COLLATE",
+            "usr/lib/locale/en_BW/LC_CTYPE",
+            "usr/lib/locale/en_BW/LC_IDENTIFICATION",
+            "usr/lib/locale/en_BW/LC_MEASUREMENT",
+            "usr/lib/locale/en_BW/LC_MONETARY",
+            "usr/lib/locale/en_BW/LC_NAME",
+            "usr/lib/locale/en_BW/LC_NUMERIC",
+            "usr/lib/locale/en_BW/LC_PAPER",
+            "usr/lib/locale/en_BW/LC_TELEPHONE",
+            "usr/lib/locale/en_BW/LC_TIME",
+            "usr/lib/locale/en_BW/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_BW.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_BW.utf8/LC_COLLATE",
+            "usr/lib/locale/en_BW.utf8/LC_CTYPE",
+            "usr/lib/locale/en_BW.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_BW.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_BW.utf8/LC_MONETARY",
+            "usr/lib/locale/en_BW.utf8/LC_NAME",
+            "usr/lib/locale/en_BW.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_BW.utf8/LC_PAPER",
+            "usr/lib/locale/en_BW.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_BW.utf8/LC_TIME",
+            "usr/lib/locale/en_BW.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_CA/LC_ADDRESS",
+            "usr/lib/locale/en_CA/LC_COLLATE",
+            "usr/lib/locale/en_CA/LC_CTYPE",
+            "usr/lib/locale/en_CA/LC_IDENTIFICATION",
+            "usr/lib/locale/en_CA/LC_MEASUREMENT",
+            "usr/lib/locale/en_CA/LC_MONETARY",
+            "usr/lib/locale/en_CA/LC_NAME",
+            "usr/lib/locale/en_CA/LC_NUMERIC",
+            "usr/lib/locale/en_CA/LC_PAPER",
+            "usr/lib/locale/en_CA/LC_TELEPHONE",
+            "usr/lib/locale/en_CA/LC_TIME",
+            "usr/lib/locale/en_CA/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_CA.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_CA.utf8/LC_COLLATE",
+            "usr/lib/locale/en_CA.utf8/LC_CTYPE",
+            "usr/lib/locale/en_CA.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_CA.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_CA.utf8/LC_MONETARY",
+            "usr/lib/locale/en_CA.utf8/LC_NAME",
+            "usr/lib/locale/en_CA.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_CA.utf8/LC_PAPER",
+            "usr/lib/locale/en_CA.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_CA.utf8/LC_TIME",
+            "usr/lib/locale/en_CA.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_DK/LC_ADDRESS",
+            "usr/lib/locale/en_DK/LC_COLLATE",
+            "usr/lib/locale/en_DK/LC_CTYPE",
+            "usr/lib/locale/en_DK/LC_IDENTIFICATION",
+            "usr/lib/locale/en_DK/LC_MEASUREMENT",
+            "usr/lib/locale/en_DK/LC_MONETARY",
+            "usr/lib/locale/en_DK/LC_NAME",
+            "usr/lib/locale/en_DK/LC_NUMERIC",
+            "usr/lib/locale/en_DK/LC_PAPER",
+            "usr/lib/locale/en_DK/LC_TELEPHONE",
+            "usr/lib/locale/en_DK/LC_TIME",
+            "usr/lib/locale/en_DK/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_DK.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_DK.utf8/LC_COLLATE",
+            "usr/lib/locale/en_DK.utf8/LC_CTYPE",
+            "usr/lib/locale/en_DK.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_DK.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_DK.utf8/LC_MONETARY",
+            "usr/lib/locale/en_DK.utf8/LC_NAME",
+            "usr/lib/locale/en_DK.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_DK.utf8/LC_PAPER",
+            "usr/lib/locale/en_DK.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_DK.utf8/LC_TIME",
+            "usr/lib/locale/en_DK.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_GB/LC_ADDRESS",
+            "usr/lib/locale/en_GB/LC_COLLATE",
+            "usr/lib/locale/en_GB/LC_CTYPE",
+            "usr/lib/locale/en_GB/LC_IDENTIFICATION",
+            "usr/lib/locale/en_GB/LC_MEASUREMENT",
+            "usr/lib/locale/en_GB/LC_MONETARY",
+            "usr/lib/locale/en_GB/LC_NAME",
+            "usr/lib/locale/en_GB/LC_NUMERIC",
+            "usr/lib/locale/en_GB/LC_PAPER",
+            "usr/lib/locale/en_GB/LC_TELEPHONE",
+            "usr/lib/locale/en_GB/LC_TIME",
+            "usr/lib/locale/en_GB/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_GB.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_GB.utf8/LC_COLLATE",
+            "usr/lib/locale/en_GB.utf8/LC_CTYPE",
+            "usr/lib/locale/en_GB.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_GB.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_GB.utf8/LC_MONETARY",
+            "usr/lib/locale/en_GB.utf8/LC_NAME",
+            "usr/lib/locale/en_GB.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_GB.utf8/LC_PAPER",
+            "usr/lib/locale/en_GB.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_GB.utf8/LC_TIME",
+            "usr/lib/locale/en_GB.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_HK/LC_ADDRESS",
+            "usr/lib/locale/en_HK/LC_COLLATE",
+            "usr/lib/locale/en_HK/LC_CTYPE",
+            "usr/lib/locale/en_HK/LC_IDENTIFICATION",
+            "usr/lib/locale/en_HK/LC_MEASUREMENT",
+            "usr/lib/locale/en_HK/LC_MONETARY",
+            "usr/lib/locale/en_HK/LC_NAME",
+            "usr/lib/locale/en_HK/LC_NUMERIC",
+            "usr/lib/locale/en_HK/LC_PAPER",
+            "usr/lib/locale/en_HK/LC_TELEPHONE",
+            "usr/lib/locale/en_HK/LC_TIME",
+            "usr/lib/locale/en_HK/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_HK.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_HK.utf8/LC_COLLATE",
+            "usr/lib/locale/en_HK.utf8/LC_CTYPE",
+            "usr/lib/locale/en_HK.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_HK.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_HK.utf8/LC_MONETARY",
+            "usr/lib/locale/en_HK.utf8/LC_NAME",
+            "usr/lib/locale/en_HK.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_HK.utf8/LC_PAPER",
+            "usr/lib/locale/en_HK.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_HK.utf8/LC_TIME",
+            "usr/lib/locale/en_HK.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_IE/LC_ADDRESS",
+            "usr/lib/locale/en_IE/LC_COLLATE",
+            "usr/lib/locale/en_IE/LC_CTYPE",
+            "usr/lib/locale/en_IE/LC_IDENTIFICATION",
+            "usr/lib/locale/en_IE/LC_MEASUREMENT",
+            "usr/lib/locale/en_IE/LC_MONETARY",
+            "usr/lib/locale/en_IE/LC_NAME",
+            "usr/lib/locale/en_IE/LC_NUMERIC",
+            "usr/lib/locale/en_IE/LC_PAPER",
+            "usr/lib/locale/en_IE/LC_TELEPHONE",
+            "usr/lib/locale/en_IE/LC_TIME",
+            "usr/lib/locale/en_IE/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_IE.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_IE.utf8/LC_COLLATE",
+            "usr/lib/locale/en_IE.utf8/LC_CTYPE",
+            "usr/lib/locale/en_IE.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_IE.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_IE.utf8/LC_MONETARY",
+            "usr/lib/locale/en_IE.utf8/LC_NAME",
+            "usr/lib/locale/en_IE.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_IE.utf8/LC_PAPER",
+            "usr/lib/locale/en_IE.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_IE.utf8/LC_TIME",
+            "usr/lib/locale/en_IE.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_IE@euro/LC_ADDRESS",
+            "usr/lib/locale/en_IE@euro/LC_COLLATE",
+            "usr/lib/locale/en_IE@euro/LC_CTYPE",
+            "usr/lib/locale/en_IE@euro/LC_IDENTIFICATION",
+            "usr/lib/locale/en_IE@euro/LC_MEASUREMENT",
+            "usr/lib/locale/en_IE@euro/LC_MONETARY",
+            "usr/lib/locale/en_IE@euro/LC_NAME",
+            "usr/lib/locale/en_IE@euro/LC_NUMERIC",
+            "usr/lib/locale/en_IE@euro/LC_PAPER",
+            "usr/lib/locale/en_IE@euro/LC_TELEPHONE",
+            "usr/lib/locale/en_IE@euro/LC_TIME",
+            "usr/lib/locale/en_IE@euro/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_IL/LC_ADDRESS",
+            "usr/lib/locale/en_IL/LC_COLLATE",
+            "usr/lib/locale/en_IL/LC_CTYPE",
+            "usr/lib/locale/en_IL/LC_IDENTIFICATION",
+            "usr/lib/locale/en_IL/LC_MEASUREMENT",
+            "usr/lib/locale/en_IL/LC_MONETARY",
+            "usr/lib/locale/en_IL/LC_NAME",
+            "usr/lib/locale/en_IL/LC_NUMERIC",
+            "usr/lib/locale/en_IL/LC_PAPER",
+            "usr/lib/locale/en_IL/LC_TELEPHONE",
+            "usr/lib/locale/en_IL/LC_TIME",
+            "usr/lib/locale/en_IL/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_IN/LC_ADDRESS",
+            "usr/lib/locale/en_IN/LC_COLLATE",
+            "usr/lib/locale/en_IN/LC_CTYPE",
+            "usr/lib/locale/en_IN/LC_IDENTIFICATION",
+            "usr/lib/locale/en_IN/LC_MEASUREMENT",
+            "usr/lib/locale/en_IN/LC_MONETARY",
+            "usr/lib/locale/en_IN/LC_NAME",
+            "usr/lib/locale/en_IN/LC_NUMERIC",
+            "usr/lib/locale/en_IN/LC_PAPER",
+            "usr/lib/locale/en_IN/LC_TELEPHONE",
+            "usr/lib/locale/en_IN/LC_TIME",
+            "usr/lib/locale/en_IN/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_NG/LC_ADDRESS",
+            "usr/lib/locale/en_NG/LC_COLLATE",
+            "usr/lib/locale/en_NG/LC_CTYPE",
+            "usr/lib/locale/en_NG/LC_IDENTIFICATION",
+            "usr/lib/locale/en_NG/LC_MEASUREMENT",
+            "usr/lib/locale/en_NG/LC_MONETARY",
+            "usr/lib/locale/en_NG/LC_NAME",
+            "usr/lib/locale/en_NG/LC_NUMERIC",
+            "usr/lib/locale/en_NG/LC_PAPER",
+            "usr/lib/locale/en_NG/LC_TELEPHONE",
+            "usr/lib/locale/en_NG/LC_TIME",
+            "usr/lib/locale/en_NG/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_NZ/LC_ADDRESS",
+            "usr/lib/locale/en_NZ/LC_COLLATE",
+            "usr/lib/locale/en_NZ/LC_CTYPE",
+            "usr/lib/locale/en_NZ/LC_IDENTIFICATION",
+            "usr/lib/locale/en_NZ/LC_MEASUREMENT",
+            "usr/lib/locale/en_NZ/LC_MONETARY",
+            "usr/lib/locale/en_NZ/LC_NAME",
+            "usr/lib/locale/en_NZ/LC_NUMERIC",
+            "usr/lib/locale/en_NZ/LC_PAPER",
+            "usr/lib/locale/en_NZ/LC_TELEPHONE",
+            "usr/lib/locale/en_NZ/LC_TIME",
+            "usr/lib/locale/en_NZ/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_NZ.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_NZ.utf8/LC_COLLATE",
+            "usr/lib/locale/en_NZ.utf8/LC_CTYPE",
+            "usr/lib/locale/en_NZ.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_NZ.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_NZ.utf8/LC_MONETARY",
+            "usr/lib/locale/en_NZ.utf8/LC_NAME",
+            "usr/lib/locale/en_NZ.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_NZ.utf8/LC_PAPER",
+            "usr/lib/locale/en_NZ.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_NZ.utf8/LC_TIME",
+            "usr/lib/locale/en_NZ.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_PH/LC_ADDRESS",
+            "usr/lib/locale/en_PH/LC_COLLATE",
+            "usr/lib/locale/en_PH/LC_CTYPE",
+            "usr/lib/locale/en_PH/LC_IDENTIFICATION",
+            "usr/lib/locale/en_PH/LC_MEASUREMENT",
+            "usr/lib/locale/en_PH/LC_MONETARY",
+            "usr/lib/locale/en_PH/LC_NAME",
+            "usr/lib/locale/en_PH/LC_NUMERIC",
+            "usr/lib/locale/en_PH/LC_PAPER",
+            "usr/lib/locale/en_PH/LC_TELEPHONE",
+            "usr/lib/locale/en_PH/LC_TIME",
+            "usr/lib/locale/en_PH/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_PH.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_PH.utf8/LC_COLLATE",
+            "usr/lib/locale/en_PH.utf8/LC_CTYPE",
+            "usr/lib/locale/en_PH.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_PH.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_PH.utf8/LC_MONETARY",
+            "usr/lib/locale/en_PH.utf8/LC_NAME",
+            "usr/lib/locale/en_PH.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_PH.utf8/LC_PAPER",
+            "usr/lib/locale/en_PH.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_PH.utf8/LC_TIME",
+            "usr/lib/locale/en_PH.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_SC.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_SC.utf8/LC_COLLATE",
+            "usr/lib/locale/en_SC.utf8/LC_CTYPE",
+            "usr/lib/locale/en_SC.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_SC.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_SC.utf8/LC_MONETARY",
+            "usr/lib/locale/en_SC.utf8/LC_NAME",
+            "usr/lib/locale/en_SC.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_SC.utf8/LC_PAPER",
+            "usr/lib/locale/en_SC.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_SC.utf8/LC_TIME",
+            "usr/lib/locale/en_SC.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_SE.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_SE.utf8/LC_COLLATE",
+            "usr/lib/locale/en_SE.utf8/LC_CTYPE",
+            "usr/lib/locale/en_SE.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_SE.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_SE.utf8/LC_MONETARY",
+            "usr/lib/locale/en_SE.utf8/LC_NAME",
+            "usr/lib/locale/en_SE.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_SE.utf8/LC_PAPER",
+            "usr/lib/locale/en_SE.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_SE.utf8/LC_TIME",
+            "usr/lib/locale/en_SE.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_SG/LC_ADDRESS",
+            "usr/lib/locale/en_SG/LC_COLLATE",
+            "usr/lib/locale/en_SG/LC_CTYPE",
+            "usr/lib/locale/en_SG/LC_IDENTIFICATION",
+            "usr/lib/locale/en_SG/LC_MEASUREMENT",
+            "usr/lib/locale/en_SG/LC_MONETARY",
+            "usr/lib/locale/en_SG/LC_NAME",
+            "usr/lib/locale/en_SG/LC_NUMERIC",
+            "usr/lib/locale/en_SG/LC_PAPER",
+            "usr/lib/locale/en_SG/LC_TELEPHONE",
+            "usr/lib/locale/en_SG/LC_TIME",
+            "usr/lib/locale/en_SG/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_SG.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_SG.utf8/LC_COLLATE",
+            "usr/lib/locale/en_SG.utf8/LC_CTYPE",
+            "usr/lib/locale/en_SG.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_SG.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_SG.utf8/LC_MONETARY",
+            "usr/lib/locale/en_SG.utf8/LC_NAME",
+            "usr/lib/locale/en_SG.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_SG.utf8/LC_PAPER",
+            "usr/lib/locale/en_SG.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_SG.utf8/LC_TIME",
+            "usr/lib/locale/en_SG.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_US/LC_ADDRESS",
+            "usr/lib/locale/en_US/LC_COLLATE",
+            "usr/lib/locale/en_US/LC_CTYPE",
+            "usr/lib/locale/en_US/LC_IDENTIFICATION",
+            "usr/lib/locale/en_US/LC_MEASUREMENT",
+            "usr/lib/locale/en_US/LC_MONETARY",
+            "usr/lib/locale/en_US/LC_NAME",
+            "usr/lib/locale/en_US/LC_NUMERIC",
+            "usr/lib/locale/en_US/LC_PAPER",
+            "usr/lib/locale/en_US/LC_TELEPHONE",
+            "usr/lib/locale/en_US/LC_TIME",
+            "usr/lib/locale/en_US/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_US.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_US.utf8/LC_COLLATE",
+            "usr/lib/locale/en_US.utf8/LC_CTYPE",
+            "usr/lib/locale/en_US.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_US.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_US.utf8/LC_MONETARY",
+            "usr/lib/locale/en_US.utf8/LC_NAME",
+            "usr/lib/locale/en_US.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_US.utf8/LC_PAPER",
+            "usr/lib/locale/en_US.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_US.utf8/LC_TIME",
+            "usr/lib/locale/en_US.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_ZA/LC_ADDRESS",
+            "usr/lib/locale/en_ZA/LC_COLLATE",
+            "usr/lib/locale/en_ZA/LC_CTYPE",
+            "usr/lib/locale/en_ZA/LC_IDENTIFICATION",
+            "usr/lib/locale/en_ZA/LC_MEASUREMENT",
+            "usr/lib/locale/en_ZA/LC_MONETARY",
+            "usr/lib/locale/en_ZA/LC_NAME",
+            "usr/lib/locale/en_ZA/LC_NUMERIC",
+            "usr/lib/locale/en_ZA/LC_PAPER",
+            "usr/lib/locale/en_ZA/LC_TELEPHONE",
+            "usr/lib/locale/en_ZA/LC_TIME",
+            "usr/lib/locale/en_ZA/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_ZA.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_ZA.utf8/LC_COLLATE",
+            "usr/lib/locale/en_ZA.utf8/LC_CTYPE",
+            "usr/lib/locale/en_ZA.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_ZA.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_ZA.utf8/LC_MONETARY",
+            "usr/lib/locale/en_ZA.utf8/LC_NAME",
+            "usr/lib/locale/en_ZA.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_ZA.utf8/LC_PAPER",
+            "usr/lib/locale/en_ZA.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_ZA.utf8/LC_TIME",
+            "usr/lib/locale/en_ZA.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_ZM/LC_ADDRESS",
+            "usr/lib/locale/en_ZM/LC_COLLATE",
+            "usr/lib/locale/en_ZM/LC_CTYPE",
+            "usr/lib/locale/en_ZM/LC_IDENTIFICATION",
+            "usr/lib/locale/en_ZM/LC_MEASUREMENT",
+            "usr/lib/locale/en_ZM/LC_MONETARY",
+            "usr/lib/locale/en_ZM/LC_NAME",
+            "usr/lib/locale/en_ZM/LC_NUMERIC",
+            "usr/lib/locale/en_ZM/LC_PAPER",
+            "usr/lib/locale/en_ZM/LC_TELEPHONE",
+            "usr/lib/locale/en_ZM/LC_TIME",
+            "usr/lib/locale/en_ZM/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_ZW/LC_ADDRESS",
+            "usr/lib/locale/en_ZW/LC_COLLATE",
+            "usr/lib/locale/en_ZW/LC_CTYPE",
+            "usr/lib/locale/en_ZW/LC_IDENTIFICATION",
+            "usr/lib/locale/en_ZW/LC_MEASUREMENT",
+            "usr/lib/locale/en_ZW/LC_MONETARY",
+            "usr/lib/locale/en_ZW/LC_NAME",
+            "usr/lib/locale/en_ZW/LC_NUMERIC",
+            "usr/lib/locale/en_ZW/LC_PAPER",
+            "usr/lib/locale/en_ZW/LC_TELEPHONE",
+            "usr/lib/locale/en_ZW/LC_TIME",
+            "usr/lib/locale/en_ZW/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/en_ZW.utf8/LC_ADDRESS",
+            "usr/lib/locale/en_ZW.utf8/LC_COLLATE",
+            "usr/lib/locale/en_ZW.utf8/LC_CTYPE",
+            "usr/lib/locale/en_ZW.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/en_ZW.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/en_ZW.utf8/LC_MONETARY",
+            "usr/lib/locale/en_ZW.utf8/LC_NAME",
+            "usr/lib/locale/en_ZW.utf8/LC_NUMERIC",
+            "usr/lib/locale/en_ZW.utf8/LC_PAPER",
+            "usr/lib/locale/en_ZW.utf8/LC_TELEPHONE",
+            "usr/lib/locale/en_ZW.utf8/LC_TIME",
+            "usr/lib/locale/en_ZW.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "var/lib/db/sbom/glibc-2.44-locale-en-2.44-r35.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "glibc-2.44-locale-posix@2.44-r35",
+          "Name": "glibc-2.44-locale-posix",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r35?arch=aarch64\u0026distro=20230201",
+            "UID": "582d650460e890bf"
+          },
+          "Version": "2.44-r35",
+          "Arch": "aarch64",
+          "SrcName": "glibc-2.44",
+          "SrcVersion": "2.44-r35",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:336ea2f4e784fb32ac78e87fcb59538884eeb3eb63c59838191cd4b2498b3ce6",
+            "DiffID": "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f"
+          },
+          "Digest": "sha1:6c9c2a2e72d2bdf01bd5940edfcce7a155782a68",
+          "Digests": [
+            {
+              "Digest": "sha1:6c9c2a2e72d2bdf01bd5940edfcce7a155782a68",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/locale/C.utf8/LC_ADDRESS",
+            "usr/lib/locale/C.utf8/LC_COLLATE",
+            "usr/lib/locale/C.utf8/LC_CTYPE",
+            "usr/lib/locale/C.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/C.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/C.utf8/LC_MONETARY",
+            "usr/lib/locale/C.utf8/LC_NAME",
+            "usr/lib/locale/C.utf8/LC_NUMERIC",
+            "usr/lib/locale/C.utf8/LC_PAPER",
+            "usr/lib/locale/C.utf8/LC_TELEPHONE",
+            "usr/lib/locale/C.utf8/LC_TIME",
+            "usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "var/lib/db/sbom/glibc-2.44-locale-posix-2.44-r35.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "java-cacerts@20261118-r0",
+          "Name": "java-cacerts",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/java-cacerts@20261118-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "12380524b764f5fa"
+          },
+          "Version": "20261118-r0",
+          "Arch": "aarch64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261118-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "ca-certificates@20261118-r0",
+            "p11-kit-trust@0.26.6-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:ebe866bec4d96f26feacdfb05a3192483d92c8cc",
+          "Digests": [
+            {
+              "Digest": "sha1:ebe866bec4d96f26feacdfb05a3192483d92c8cc",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ca-certificates/update.d/java-cacerts",
+            "etc/ssl/certs/java/cacerts",
+            "var/lib/db/sbom/java-cacerts-20261118-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "java-common-jre@0.2-r5",
+          "Name": "java-common-jre",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/java-common-jre@0.2-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "84f37f600361d0b0"
+          },
+          "Version": "0.2-r5",
+          "Arch": "aarch64",
+          "SrcName": "java-common",
+          "SrcVersion": "0.2-r5",
+          "Licenses": [
+            "GPL-2.0-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:27eabd62f4485b8f4cf7fcd57d3de43699cc232a",
+          "Digests": [
+            {
+              "Digest": "sha1:27eabd62f4485b8f4cf7fcd57d3de43699cc232a",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/java",
+            "usr/bin/jfr",
+            "usr/bin/jrunscript",
+            "usr/bin/jwebserver",
+            "usr/bin/keytool",
+            "usr/bin/rmiregistry",
+            "var/lib/db/sbom/java-common-jre-0.2-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ld-linux-2.44@2.44-r35",
+          "Name": "ld-linux-2.44",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/ld-linux-2.44@2.44-r35?arch=aarch64\u0026distro=20230201",
+            "UID": "fe2ce278b5ba0b9b"
+          },
+          "Version": "2.44-r35",
+          "Arch": "aarch64",
+          "SrcName": "glibc-2.44",
+          "SrcVersion": "2.44-r35",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:336ea2f4e784fb32ac78e87fcb59538884eeb3eb63c59838191cd4b2498b3ce6",
+            "DiffID": "sha256:8b1059bd2441bdfafae41311788b5dffd77f25aa1e7d223c284d51c677688b3f"
+          },
+          "Digest": "sha1:72f9b974a4fab2b22035653b1dc712fcc3620dec",
+          "Digests": [
+            {
+              "Digest": "sha1:72f9b974a4fab2b22035653b1dc712fcc3620dec",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ld.so.conf",
+            "etc/ld.so.conf.d/libc.conf",
+            "usr/lib/ld-linux-aarch64.so.1",
+            "var/lib/db/sbom/ld-linux-2.44-2.44-r35.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libbrotlicommon1@1.2.1-r4",
+          "Name": "libbrotlicommon1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=aarch64\u0026distro=20230201",
+            "UID": "ef0508040de609b9"
+          },
+          "Version": "1.2.1-r4",
+          "Arch": "aarch64",
+          "SrcName": "brotli",
+          "SrcVersion": "1.2.1-r4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:d7143193db0a150e5d6c72f02b0da5389cc20ceb",
+          "Digests": [
+            {
+              "Digest": "sha1:d7143193db0a150e5d6c72f02b0da5389cc20ceb",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libbrotlicommon.so.1",
+            "usr/lib/libbrotlicommon.so.1.2.1",
+            "var/lib/db/sbom/libbrotlicommon1-1.2.1-r4.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libbrotlidec1@1.2.1-r4",
+          "Name": "libbrotlidec1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=aarch64\u0026distro=20230201",
+            "UID": "9ec41ba0cd58c80"
+          },
+          "Version": "1.2.1-r4",
+          "Arch": "aarch64",
+          "SrcName": "brotli",
+          "SrcVersion": "1.2.1-r4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libbrotlicommon1@1.2.1-r4"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:4905fb0d814e0fcdc72f32b69e9194588bc0a289",
+          "Digests": [
+            {
+              "Digest": "sha1:4905fb0d814e0fcdc72f32b69e9194588bc0a289",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libbrotlidec.so.1",
+            "usr/lib/libbrotlidec.so.1.2.1",
+            "var/lib/db/sbom/libbrotlidec1-1.2.1-r4.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libbrotlienc1@1.2.1-r4",
+          "Name": "libbrotlienc1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=aarch64\u0026distro=20230201",
+            "UID": "94372ededd9d5d7b"
+          },
+          "Version": "1.2.1-r4",
+          "Arch": "aarch64",
+          "SrcName": "brotli",
+          "SrcVersion": "1.2.1-r4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libbrotlicommon1@1.2.1-r4"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:9c00961f367fecb1530282cfb6f7a700ca06edbc",
+          "Digests": [
+            {
+              "Digest": "sha1:9c00961f367fecb1530282cfb6f7a700ca06edbc",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libbrotlienc.so.1",
+            "usr/lib/libbrotlienc.so.1.2.1",
+            "var/lib/db/sbom/libbrotlienc1-1.2.1-r4.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libbz2-1@1.0.8-r31",
+          "Name": "libbz2-1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libbz2-1@1.0.8-r31?arch=aarch64\u0026distro=20230201",
+            "UID": "1e7d5865c4c45ba9"
+          },
+          "Version": "1.0.8-r31",
+          "Arch": "aarch64",
+          "SrcName": "bzip2",
+          "SrcVersion": "1.0.8-r31",
+          "Licenses": [
+            "bzip-2-1.0.6"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:0706e5a5b10b4ef19c94af7c742a9d2d0ac384b3",
+          "Digests": [
+            {
+              "Digest": "sha1:0706e5a5b10b4ef19c94af7c742a9d2d0ac384b3",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libbz2.so.1",
+            "usr/lib/libbz2.so.1.0",
+            "usr/lib/libbz2.so.1.0.8",
+            "var/lib/db/sbom/libbz2-1-1.0.8-r31.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libexpat1@2.11.0-r0",
+          "Name": "libexpat1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libexpat1@2.11.0-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "18cffed983570897"
+          },
+          "Version": "2.11.0-r0",
+          "Arch": "aarch64",
+          "SrcName": "expat",
+          "SrcVersion": "2.11.0-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:4eef761acbc291bac181596142d5f66b0dd30e42",
+          "Digests": [
+            {
+              "Digest": "sha1:4eef761acbc291bac181596142d5f66b0dd30e42",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libexpat.so.1",
+            "usr/lib/libexpat.so.1.14.0",
+            "var/lib/db/sbom/libexpat1-2.11.0-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libffi@3.8.3-r0",
+          "Name": "libffi",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libffi@3.8.3-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "3888085450a8bbb1"
+          },
+          "Version": "3.8.3-r0",
+          "Arch": "aarch64",
+          "SrcName": "libffi",
+          "SrcVersion": "3.8.3-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:77d26d7533ec7a9c5b11bbf5509cab1fa71284da",
+          "Digests": [
+            {
+              "Digest": "sha1:77d26d7533ec7a9c5b11bbf5509cab1fa71284da",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libffi.so.8",
+            "usr/lib/libffi.so.8.5.3",
+            "var/lib/db/sbom/libffi-3.8.3-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libfontconfig1@2.18.4-r0",
+          "Name": "libfontconfig1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libfontconfig1@2.18.4-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "2de2c30bd0fd250b"
+          },
+          "Version": "2.18.4-r0",
+          "Arch": "aarch64",
+          "SrcName": "fontconfig",
+          "SrcVersion": "2.18.4-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "fontconfig-config@2.18.4-r0",
+            "freetype@2.15.0-r0",
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libexpat1@2.11.0-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:9434b4252c26264398639d8a4f41ca18e790d85f",
+          "Digests": [
+            {
+              "Digest": "sha1:9434b4252c26264398639d8a4f41ca18e790d85f",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libfontconfig.so.1",
+            "usr/lib/libfontconfig.so.1.16.1",
+            "var/lib/db/sbom/libfontconfig1-2.18.4-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libgcc@16.2.0-r5",
+          "Name": "libgcc",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "a9d10c25f3473550"
+          },
+          "Version": "16.2.0-r5",
+          "Arch": "aarch64",
+          "SrcName": "gcc",
+          "SrcVersion": "16.2.0-r5",
+          "Licenses": [
+            "GPL-3.0-or-later WITH GCC-exception-3.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:0ae28e9ba4b4236e3d7612affdb75e0fa7ffe97b1891f1eb51e4d7512d4383ee",
+            "DiffID": "sha256:64d4ba75dca34612344976edbb74325dfa752e9bd1738368a3f87913a7204103"
+          },
+          "Digest": "sha1:d0ad7907e9621ecd012b8e5a06ce731986de2a20",
+          "Digests": [
+            {
+              "Digest": "sha1:d0ad7907e9621ecd012b8e5a06ce731986de2a20",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libgcc_s.so.1",
+            "usr/lib/libgcc_s_asneeded.so",
+            "var/lib/db/sbom/libgcc-16.2.0-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libjpeg-turbo@3.2.1-r1",
+          "Name": "libjpeg-turbo",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libjpeg-turbo@3.2.1-r1?arch=aarch64\u0026distro=20230201",
+            "UID": "6ab42ef3819ec60e"
+          },
+          "Version": "3.2.1-r1",
+          "Arch": "aarch64",
+          "SrcName": "libjpeg-turbo",
+          "SrcVersion": "3.2.1-r1",
+          "Licenses": [
+            "BSD-3-Clause",
+            "IJG",
+            "Zlib"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:4f9f9f064ff0e83fc06f2ab06104489f6aedc369",
+          "Digests": [
+            {
+              "Digest": "sha1:4f9f9f064ff0e83fc06f2ab06104489f6aedc369",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libjpeg.so.8",
+            "usr/lib/libjpeg.so.8.3.2",
+            "usr/lib/libturbojpeg.so.0",
+            "usr/lib/libturbojpeg.so.0.5.0",
+            "usr/share/doc/libjpeg-turbo/LICENSE.md",
+            "usr/share/doc/libjpeg-turbo/README.ijg",
+            "usr/share/doc/libjpeg-turbo/README.md",
+            "usr/share/doc/libjpeg-turbo/libjpeg.txt",
+            "usr/share/doc/libjpeg-turbo/structure.txt",
+            "usr/share/doc/libjpeg-turbo/usage.txt",
+            "usr/share/doc/libjpeg-turbo/wizard.txt",
+            "var/lib/db/sbom/libjpeg-turbo-3.2.1-r1.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "liblcms2-2@2.20-r2",
+          "Name": "liblcms2-2",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/liblcms2-2@2.20-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "8357ffcca6a1df1c"
+          },
+          "Version": "2.20-r2",
+          "Arch": "aarch64",
+          "SrcName": "lcms2",
+          "SrcVersion": "2.20-r2",
+          "Licenses": [
+            "MIT",
+            "GPL-3.0-only"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:b01509652c64d2aaa6aef07794277e36131c71da",
+          "Digests": [
+            {
+              "Digest": "sha1:b01509652c64d2aaa6aef07794277e36131c71da",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/liblcms2.so.2",
+            "usr/lib/liblcms2.so.2.0.20",
+            "var/lib/db/sbom/liblcms2-2-2.20-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libpng16-16@1.6.59-r3",
+          "Name": "libpng16-16",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libpng16-16@1.6.59-r3?arch=aarch64\u0026distro=20230201",
+            "UID": "fd55f95590f5bf9"
+          },
+          "Version": "1.6.59-r3",
+          "Arch": "aarch64",
+          "SrcName": "libpng",
+          "SrcVersion": "1.6.59-r3",
+          "Licenses": [
+            "libpng-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "zlib@1.4-r1"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:b82c0862dc8c8f44146135c38c579759c5583133",
+          "Digests": [
+            {
+              "Digest": "sha1:b82c0862dc8c8f44146135c38c579759c5583133",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libpng16.so.16",
+            "usr/lib/libpng16.so.16.59.0",
+            "var/lib/db/sbom/libpng16-16-1.6.59-r3.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libstdc++@16.2.0-r5",
+          "Name": "libstdc++",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libstdc%2B%2B@16.2.0-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "f6313fd1de17e22"
+          },
+          "Version": "16.2.0-r5",
+          "Arch": "aarch64",
+          "SrcName": "gcc",
+          "SrcVersion": "16.2.0-r5",
+          "Licenses": [
+            "GPL-3.0-or-later WITH GCC-exception-3.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libgcc@16.2.0-r5"
+          ],
+          "Layer": {
+            "Digest": "sha256:0ae28e9ba4b4236e3d7612affdb75e0fa7ffe97b1891f1eb51e4d7512d4383ee",
+            "DiffID": "sha256:64d4ba75dca34612344976edbb74325dfa752e9bd1738368a3f87913a7204103"
+          },
+          "Digest": "sha1:cf782a1a87c5f5c7904789fd2683957697c8d8e7",
+          "Digests": [
+            {
+              "Digest": "sha1:cf782a1a87c5f5c7904789fd2683957697c8d8e7",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libstdc++.so.6",
+            "usr/lib/libstdc++.so.6.0.36",
+            "usr/lib/libstdc++.so.6.0.36-gdb.py",
+            "var/lib/db/sbom/libstdc++-16.2.0-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libtasn1@4.21.0-r10",
+          "Name": "libtasn1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libtasn1@4.21.0-r10?arch=aarch64\u0026distro=20230201",
+            "UID": "6f6782b6c6ac87af"
+          },
+          "Version": "4.21.0-r10",
+          "Arch": "aarch64",
+          "SrcName": "libtasn1",
+          "SrcVersion": "4.21.0-r10",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:c00f612ad1a505f7f8159a843839325364e8bf52",
+          "Digests": [
+            {
+              "Digest": "sha1:c00f612ad1a505f7f8159a843839325364e8bf52",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libtasn1.so.6",
+            "usr/lib/libtasn1.so.6.6.5",
+            "var/lib/db/sbom/libtasn1-4.21.0-r10.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libx11-6@1.8.14-r5",
+          "Name": "libx11-6",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libx11-6@1.8.14-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "f0b1ad6a11f6f890"
+          },
+          "Version": "1.8.14-r5",
+          "Arch": "aarch64",
+          "SrcName": "libx11",
+          "SrcVersion": "1.8.14-r5",
+          "Licenses": [
+            "XFree-86-1.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libx11-data@1.8.14-r5",
+            "libxcb@1.17.0-r20"
+          ],
+          "Layer": {
+            "Digest": "sha256:9699186b4cce5af8a0c204df7507f881dc5199b01999150b6782a025ebdd3862",
+            "DiffID": "sha256:b4543157731ffed57e7493117984588e79fed9a6127087be66b6d060cdbe3273"
+          },
+          "Digest": "sha1:fed1b15b65aa01799de4d1fe49720d1453e763c6",
+          "Digests": [
+            {
+              "Digest": "sha1:fed1b15b65aa01799de4d1fe49720d1453e763c6",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libX11.so.6",
+            "usr/lib/libX11.so.6.4.0",
+            "var/lib/db/sbom/libx11-6-1.8.14-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libx11-data@1.8.14-r5",
+          "Name": "libx11-data",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libx11-data@1.8.14-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "f104440121797231"
+          },
+          "Version": "1.8.14-r5",
+          "Arch": "aarch64",
+          "SrcName": "libx11",
+          "SrcVersion": "1.8.14-r5",
+          "Licenses": [
+            "XFree-86-1.1"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:9699186b4cce5af8a0c204df7507f881dc5199b01999150b6782a025ebdd3862",
+            "DiffID": "sha256:b4543157731ffed57e7493117984588e79fed9a6127087be66b6d060cdbe3273"
+          },
+          "Digest": "sha1:44d7345b47293af3dd02ae0b88e8fc3a83874c90",
+          "Digests": [
+            {
+              "Digest": "sha1:44d7345b47293af3dd02ae0b88e8fc3a83874c90",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/share/X11/XErrorDB",
+            "usr/share/X11/Xcms.txt",
+            "usr/share/X11/locale/compose.dir",
+            "usr/share/X11/locale/locale.alias",
+            "usr/share/X11/locale/locale.dir",
+            "usr/share/X11/locale/C/Compose",
+            "usr/share/X11/locale/C/XI18N_OBJS",
+            "usr/share/X11/locale/C/XLC_LOCALE",
+            "usr/share/X11/locale/am_ET.UTF-8/Compose",
+            "usr/share/X11/locale/am_ET.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/am_ET.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/armscii-8/Compose",
+            "usr/share/X11/locale/armscii-8/XI18N_OBJS",
+            "usr/share/X11/locale/armscii-8/XLC_LOCALE",
+            "usr/share/X11/locale/cs_CZ.UTF-8/Compose",
+            "usr/share/X11/locale/cs_CZ.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/cs_CZ.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/el_GR.UTF-8/Compose",
+            "usr/share/X11/locale/el_GR.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/el_GR.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/en_US.UTF-8/Compose",
+            "usr/share/X11/locale/en_US.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/en_US.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/fi_FI.UTF-8/Compose",
+            "usr/share/X11/locale/fi_FI.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/fi_FI.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/georgian-academy/Compose",
+            "usr/share/X11/locale/georgian-academy/XI18N_OBJS",
+            "usr/share/X11/locale/georgian-academy/XLC_LOCALE",
+            "usr/share/X11/locale/georgian-ps/Compose",
+            "usr/share/X11/locale/georgian-ps/XI18N_OBJS",
+            "usr/share/X11/locale/georgian-ps/XLC_LOCALE",
+            "usr/share/X11/locale/ibm-cp1133/Compose",
+            "usr/share/X11/locale/ibm-cp1133/XI18N_OBJS",
+            "usr/share/X11/locale/ibm-cp1133/XLC_LOCALE",
+            "usr/share/X11/locale/iscii-dev/Compose",
+            "usr/share/X11/locale/iscii-dev/XI18N_OBJS",
+            "usr/share/X11/locale/iscii-dev/XLC_LOCALE",
+            "usr/share/X11/locale/isiri-3342/Compose",
+            "usr/share/X11/locale/isiri-3342/XI18N_OBJS",
+            "usr/share/X11/locale/isiri-3342/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-1/Compose",
+            "usr/share/X11/locale/iso8859-1/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-1/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-10/Compose",
+            "usr/share/X11/locale/iso8859-10/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-10/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-11/Compose",
+            "usr/share/X11/locale/iso8859-11/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-11/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-13/Compose",
+            "usr/share/X11/locale/iso8859-13/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-13/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-14/Compose",
+            "usr/share/X11/locale/iso8859-14/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-14/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-15/Compose",
+            "usr/share/X11/locale/iso8859-15/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-15/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-2/Compose",
+            "usr/share/X11/locale/iso8859-2/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-2/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-3/Compose",
+            "usr/share/X11/locale/iso8859-3/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-3/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-4/Compose",
+            "usr/share/X11/locale/iso8859-4/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-4/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-5/Compose",
+            "usr/share/X11/locale/iso8859-5/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-5/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-6/Compose",
+            "usr/share/X11/locale/iso8859-6/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-6/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-7/Compose",
+            "usr/share/X11/locale/iso8859-7/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-7/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-8/Compose",
+            "usr/share/X11/locale/iso8859-8/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-8/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-9/Compose",
+            "usr/share/X11/locale/iso8859-9/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-9/XLC_LOCALE",
+            "usr/share/X11/locale/iso8859-9e/Compose",
+            "usr/share/X11/locale/iso8859-9e/XI18N_OBJS",
+            "usr/share/X11/locale/iso8859-9e/XLC_LOCALE",
+            "usr/share/X11/locale/ja/Compose",
+            "usr/share/X11/locale/ja/XI18N_OBJS",
+            "usr/share/X11/locale/ja/XLC_LOCALE",
+            "usr/share/X11/locale/ja.JIS/Compose",
+            "usr/share/X11/locale/ja.JIS/XI18N_OBJS",
+            "usr/share/X11/locale/ja.JIS/XLC_LOCALE",
+            "usr/share/X11/locale/ja.SJIS/Compose",
+            "usr/share/X11/locale/ja.SJIS/XI18N_OBJS",
+            "usr/share/X11/locale/ja.SJIS/XLC_LOCALE",
+            "usr/share/X11/locale/ja_JP.UTF-8/Compose",
+            "usr/share/X11/locale/ja_JP.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/ja_JP.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/km_KH.UTF-8/Compose",
+            "usr/share/X11/locale/km_KH.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/km_KH.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/ko/Compose",
+            "usr/share/X11/locale/ko/XI18N_OBJS",
+            "usr/share/X11/locale/ko/XLC_LOCALE",
+            "usr/share/X11/locale/ko_KR.UTF-8/Compose",
+            "usr/share/X11/locale/ko_KR.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/ko_KR.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/koi8-c/Compose",
+            "usr/share/X11/locale/koi8-c/XI18N_OBJS",
+            "usr/share/X11/locale/koi8-c/XLC_LOCALE",
+            "usr/share/X11/locale/koi8-r/Compose",
+            "usr/share/X11/locale/koi8-r/XI18N_OBJS",
+            "usr/share/X11/locale/koi8-r/XLC_LOCALE",
+            "usr/share/X11/locale/koi8-u/Compose",
+            "usr/share/X11/locale/koi8-u/XI18N_OBJS",
+            "usr/share/X11/locale/koi8-u/XLC_LOCALE",
+            "usr/share/X11/locale/microsoft-cp1251/Compose",
+            "usr/share/X11/locale/microsoft-cp1251/XI18N_OBJS",
+            "usr/share/X11/locale/microsoft-cp1251/XLC_LOCALE",
+            "usr/share/X11/locale/microsoft-cp1255/Compose",
+            "usr/share/X11/locale/microsoft-cp1255/XI18N_OBJS",
+            "usr/share/X11/locale/microsoft-cp1255/XLC_LOCALE",
+            "usr/share/X11/locale/microsoft-cp1256/Compose",
+            "usr/share/X11/locale/microsoft-cp1256/XI18N_OBJS",
+            "usr/share/X11/locale/microsoft-cp1256/XLC_LOCALE",
+            "usr/share/X11/locale/mulelao-1/Compose",
+            "usr/share/X11/locale/mulelao-1/XI18N_OBJS",
+            "usr/share/X11/locale/mulelao-1/XLC_LOCALE",
+            "usr/share/X11/locale/nokhchi-1/Compose",
+            "usr/share/X11/locale/nokhchi-1/XI18N_OBJS",
+            "usr/share/X11/locale/nokhchi-1/XLC_LOCALE",
+            "usr/share/X11/locale/pt_BR.UTF-8/Compose",
+            "usr/share/X11/locale/pt_BR.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/pt_BR.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/pt_PT.UTF-8/Compose",
+            "usr/share/X11/locale/pt_PT.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/pt_PT.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/ru_RU.UTF-8/Compose",
+            "usr/share/X11/locale/ru_RU.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/ru_RU.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/sr_RS.UTF-8/Compose",
+            "usr/share/X11/locale/sr_RS.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/sr_RS.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/tatar-cyr/Compose",
+            "usr/share/X11/locale/tatar-cyr/XI18N_OBJS",
+            "usr/share/X11/locale/tatar-cyr/XLC_LOCALE",
+            "usr/share/X11/locale/th_TH/Compose",
+            "usr/share/X11/locale/th_TH/XI18N_OBJS",
+            "usr/share/X11/locale/th_TH/XLC_LOCALE",
+            "usr/share/X11/locale/th_TH.UTF-8/Compose",
+            "usr/share/X11/locale/th_TH.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/th_TH.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/tscii-0/Compose",
+            "usr/share/X11/locale/tscii-0/XI18N_OBJS",
+            "usr/share/X11/locale/tscii-0/XLC_LOCALE",
+            "usr/share/X11/locale/vi_VN.tcvn/Compose",
+            "usr/share/X11/locale/vi_VN.tcvn/XI18N_OBJS",
+            "usr/share/X11/locale/vi_VN.tcvn/XLC_LOCALE",
+            "usr/share/X11/locale/vi_VN.viscii/Compose",
+            "usr/share/X11/locale/vi_VN.viscii/XI18N_OBJS",
+            "usr/share/X11/locale/vi_VN.viscii/XLC_LOCALE",
+            "usr/share/X11/locale/zh_CN/Compose",
+            "usr/share/X11/locale/zh_CN/XI18N_OBJS",
+            "usr/share/X11/locale/zh_CN/XLC_LOCALE",
+            "usr/share/X11/locale/zh_CN.UTF-8/Compose",
+            "usr/share/X11/locale/zh_CN.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/zh_CN.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/zh_CN.gb18030/Compose",
+            "usr/share/X11/locale/zh_CN.gb18030/XI18N_OBJS",
+            "usr/share/X11/locale/zh_CN.gb18030/XLC_LOCALE",
+            "usr/share/X11/locale/zh_CN.gbk/Compose",
+            "usr/share/X11/locale/zh_CN.gbk/XI18N_OBJS",
+            "usr/share/X11/locale/zh_CN.gbk/XLC_LOCALE",
+            "usr/share/X11/locale/zh_HK.UTF-8/Compose",
+            "usr/share/X11/locale/zh_HK.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/zh_HK.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/zh_HK.big5/Compose",
+            "usr/share/X11/locale/zh_HK.big5/XI18N_OBJS",
+            "usr/share/X11/locale/zh_HK.big5/XLC_LOCALE",
+            "usr/share/X11/locale/zh_HK.big5hkscs/Compose",
+            "usr/share/X11/locale/zh_HK.big5hkscs/XI18N_OBJS",
+            "usr/share/X11/locale/zh_HK.big5hkscs/XLC_LOCALE",
+            "usr/share/X11/locale/zh_TW/Compose",
+            "usr/share/X11/locale/zh_TW/XI18N_OBJS",
+            "usr/share/X11/locale/zh_TW/XLC_LOCALE",
+            "usr/share/X11/locale/zh_TW.UTF-8/Compose",
+            "usr/share/X11/locale/zh_TW.UTF-8/XI18N_OBJS",
+            "usr/share/X11/locale/zh_TW.UTF-8/XLC_LOCALE",
+            "usr/share/X11/locale/zh_TW.big5/Compose",
+            "usr/share/X11/locale/zh_TW.big5/XI18N_OBJS",
+            "usr/share/X11/locale/zh_TW.big5/XLC_LOCALE",
+            "var/lib/db/sbom/libx11-data-1.8.14-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxau@1.0.12-r12",
+          "Name": "libxau",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxau@1.0.12-r12?arch=aarch64\u0026distro=20230201",
+            "UID": "e2bb7119a2e5de1d"
+          },
+          "Version": "1.0.12-r12",
+          "Arch": "aarch64",
+          "SrcName": "libxau",
+          "SrcVersion": "1.0.12-r12",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:23fefcd34159d5131d07807578216683bb8db93c",
+          "Digests": [
+            {
+              "Digest": "sha1:23fefcd34159d5131d07807578216683bb8db93c",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libXau.so.6",
+            "usr/lib/libXau.so.6.0.0",
+            "var/lib/db/sbom/libxau-1.0.12-r12.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxcb@1.17.0-r20",
+          "Name": "libxcb",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxcb@1.17.0-r20?arch=aarch64\u0026distro=20230201",
+            "UID": "8dc743b2e41fb052"
+          },
+          "Version": "1.17.0-r20",
+          "Arch": "aarch64",
+          "SrcName": "libxcb",
+          "SrcVersion": "1.17.0-r20",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libxau@1.0.12-r12",
+            "libxdmcp@1.1.5-r15"
+          ],
+          "Layer": {
+            "Digest": "sha256:2c2832438a5141683710114f21ba8108fff6c24eaf28e76e767be50312dd8171",
+            "DiffID": "sha256:35d266bc3d4553d2cbb9fdf38c5a6b34ea8e29f8c136f6b3584468fc1aa6ae5d"
+          },
+          "Digest": "sha1:7af7555d63e3ad8626a80b10a542f6991fd03f1b",
+          "Digests": [
+            {
+              "Digest": "sha1:7af7555d63e3ad8626a80b10a542f6991fd03f1b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libxcb-composite.so.0",
+            "usr/lib/libxcb-composite.so.0.0.0",
+            "usr/lib/libxcb-damage.so.0",
+            "usr/lib/libxcb-damage.so.0.0.0",
+            "usr/lib/libxcb-dbe.so.0",
+            "usr/lib/libxcb-dbe.so.0.0.0",
+            "usr/lib/libxcb-dpms.so.0",
+            "usr/lib/libxcb-dpms.so.0.0.0",
+            "usr/lib/libxcb-dri2.so.0",
+            "usr/lib/libxcb-dri2.so.0.0.0",
+            "usr/lib/libxcb-dri3.so.0",
+            "usr/lib/libxcb-dri3.so.0.1.0",
+            "usr/lib/libxcb-glx.so.0",
+            "usr/lib/libxcb-glx.so.0.0.0",
+            "usr/lib/libxcb-present.so.0",
+            "usr/lib/libxcb-present.so.0.0.0",
+            "usr/lib/libxcb-randr.so.0",
+            "usr/lib/libxcb-randr.so.0.1.0",
+            "usr/lib/libxcb-record.so.0",
+            "usr/lib/libxcb-record.so.0.0.0",
+            "usr/lib/libxcb-render.so.0",
+            "usr/lib/libxcb-render.so.0.0.0",
+            "usr/lib/libxcb-res.so.0",
+            "usr/lib/libxcb-res.so.0.0.0",
+            "usr/lib/libxcb-screensaver.so.0",
+            "usr/lib/libxcb-screensaver.so.0.0.0",
+            "usr/lib/libxcb-shape.so.0",
+            "usr/lib/libxcb-shape.so.0.0.0",
+            "usr/lib/libxcb-shm.so.0",
+            "usr/lib/libxcb-shm.so.0.0.0",
+            "usr/lib/libxcb-sync.so.1",
+            "usr/lib/libxcb-sync.so.1.0.0",
+            "usr/lib/libxcb-xf86dri.so.0",
+            "usr/lib/libxcb-xf86dri.so.0.0.0",
+            "usr/lib/libxcb-xfixes.so.0",
+            "usr/lib/libxcb-xfixes.so.0.0.0",
+            "usr/lib/libxcb-xinerama.so.0",
+            "usr/lib/libxcb-xinerama.so.0.0.0",
+            "usr/lib/libxcb-xinput.so.0",
+            "usr/lib/libxcb-xinput.so.0.1.0",
+            "usr/lib/libxcb-xkb.so.1",
+            "usr/lib/libxcb-xkb.so.1.0.0",
+            "usr/lib/libxcb-xtest.so.0",
+            "usr/lib/libxcb-xtest.so.0.0.0",
+            "usr/lib/libxcb-xv.so.0",
+            "usr/lib/libxcb-xv.so.0.0.0",
+            "usr/lib/libxcb-xvmc.so.0",
+            "usr/lib/libxcb-xvmc.so.0.0.0",
+            "usr/lib/libxcb.so.1",
+            "usr/lib/libxcb.so.1.1.0",
+            "usr/share/doc/libxcb/tutorial/index.html",
+            "usr/share/doc/libxcb/tutorial/xcb.css",
+            "var/lib/db/sbom/libxcb-1.17.0-r20.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxdmcp@1.1.5-r15",
+          "Name": "libxdmcp",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxdmcp@1.1.5-r15?arch=aarch64\u0026distro=20230201",
+            "UID": "44f06edd0e95268e"
+          },
+          "Version": "1.1.5-r15",
+          "Arch": "aarch64",
+          "SrcName": "libxdmcp",
+          "SrcVersion": "1.1.5-r15",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:adddfad21655f7f3d8dce4d6920c051d07749d9d",
+          "Digests": [
+            {
+              "Digest": "sha1:adddfad21655f7f3d8dce4d6920c051d07749d9d",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libXdmcp.so.6",
+            "usr/lib/libXdmcp.so.6.0.0",
+            "var/lib/db/sbom/libxdmcp-1.1.5-r15.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxext6@1.3.7-r6",
+          "Name": "libxext6",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxext6@1.3.7-r6?arch=aarch64\u0026distro=20230201",
+            "UID": "e29ff362cb15efb1"
+          },
+          "Version": "1.3.7-r6",
+          "Arch": "aarch64",
+          "SrcName": "libxext",
+          "SrcVersion": "1.3.7-r6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libx11-6@1.8.14-r5"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:261ca34388e09bfe899f995e1fe28415c9895e36",
+          "Digests": [
+            {
+              "Digest": "sha1:261ca34388e09bfe899f995e1fe28415c9895e36",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libXext.so.6",
+            "usr/lib/libXext.so.6.4.0",
+            "var/lib/db/sbom/libxext6-1.3.7-r6.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxi6@1.8.4-r2",
+          "Name": "libxi6",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxi6@1.8.4-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "84d0dcc449e98d95"
+          },
+          "Version": "1.8.4-r2",
+          "Arch": "aarch64",
+          "SrcName": "libxi",
+          "SrcVersion": "1.8.4-r2",
+          "Licenses": [
+            "MIT",
+            "X-11"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libx11-6@1.8.14-r5",
+            "libxext6@1.3.7-r6"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:d61368a4ecc09ff6a2cd1a61b819511ccf1d8558",
+          "Digests": [
+            {
+              "Digest": "sha1:d61368a4ecc09ff6a2cd1a61b819511ccf1d8558",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libXi.so.6",
+            "usr/lib/libXi.so.6.1.0",
+            "var/lib/db/sbom/libxi6-1.8.4-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxrender1@0.9.13-r2",
+          "Name": "libxrender1",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxrender1@0.9.13-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "622c0cdad2a6dc6"
+          },
+          "Version": "0.9.13-r2",
+          "Arch": "aarch64",
+          "SrcName": "libxrender",
+          "SrcVersion": "0.9.13-r2",
+          "Licenses": [
+            "XFree-86-1.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libx11-6@1.8.14-r5"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:fc849913a42709dd1d4bf0764230e99d9ad69056",
+          "Digests": [
+            {
+              "Digest": "sha1:fc849913a42709dd1d4bf0764230e99d9ad69056",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libXrender.so.1",
+            "usr/lib/libXrender.so.1.3.0",
+            "var/lib/db/sbom/libxrender1-0.9.13-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libxtst6@1.2.6-r2",
+          "Name": "libxtst6",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libxtst6@1.2.6-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "52e0feb83d9572fb"
+          },
+          "Version": "1.2.6-r2",
+          "Arch": "aarch64",
+          "SrcName": "libxtst",
+          "SrcVersion": "1.2.6-r2",
+          "Licenses": [
+            "XFree-86-1.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libx11-6@1.8.14-r5",
+            "libxext6@1.3.7-r6"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:56ca6d8bfe8cca8330969c0d3f803a982cb0d246",
+          "Digests": [
+            {
+              "Digest": "sha1:56ca6d8bfe8cca8330969c0d3f803a982cb0d246",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libXtst.so.6",
+            "usr/lib/libXtst.so.6.1.0",
+            "var/lib/db/sbom/libxtst6-1.2.6-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "openjdk-27-default-jvm@27.0.1.1-r2",
+          "Name": "openjdk-27-default-jvm",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/openjdk-27-default-jvm@27.0.1.1-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "4501893348f24eda"
+          },
+          "Version": "27.0.1.1-r2",
+          "Arch": "aarch64",
+          "SrcName": "openjdk-27",
+          "SrcVersion": "27.0.1.1-r2",
+          "Licenses": [
+            "GPL-2.0-only WITH Classpath-exception-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "java-common-jre@0.2-r5",
+            "openjdk-27-jre@27.0.1.1-r2"
+          ],
+          "Layer": {
+            "Digest": "sha256:f5dd5177ba4882f04e1eb231e57e945a3a8dd58ddf44ac474ff6c2961dc7bb97",
+            "DiffID": "sha256:eff9b307b900549be889c59f8143f0837d49f56e39edf6db17313be40d60e2e8"
+          },
+          "Digest": "sha1:387b865cdd2643bec72af47111ea82482921d5b4",
+          "Digests": [
+            {
+              "Digest": "sha1:387b865cdd2643bec72af47111ea82482921d5b4",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/jvm/default-jvm",
+            "var/lib/db/sbom/openjdk-27-default-jvm-27.0.1.1-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "openjdk-27-jre@27.0.1.1-r2",
+          "Name": "openjdk-27-jre",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/openjdk-27-jre@27.0.1.1-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "fd0d1587e7ffcbd6"
+          },
+          "Version": "27.0.1.1-r2",
+          "Arch": "aarch64",
+          "SrcName": "openjdk-27",
+          "SrcVersion": "27.0.1.1-r2",
+          "Licenses": [
+            "GPL-2.0-only WITH Classpath-exception-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "alsa-lib@1.2.16.1-r6",
+            "giflib@6.1.3-r5",
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libfontconfig1@2.18.4-r0",
+            "libjpeg-turbo@3.2.1-r1",
+            "libpng16-16@1.6.59-r3",
+            "libx11-6@1.8.14-r5",
+            "libxext6@1.3.7-r6",
+            "libxi6@1.8.4-r2",
+            "libxrender1@0.9.13-r2",
+            "libxtst6@1.2.6-r2",
+            "openjdk-27-jre-headless@27.0.1.1-r2",
+            "ttf-dejavu@2.37-r11",
+            "zlib@1.4-r1"
+          ],
+          "Layer": {
+            "Digest": "sha256:f5dd5177ba4882f04e1eb231e57e945a3a8dd58ddf44ac474ff6c2961dc7bb97",
+            "DiffID": "sha256:eff9b307b900549be889c59f8143f0837d49f56e39edf6db17313be40d60e2e8"
+          },
+          "Digest": "sha1:9e92e038f4ea37f413feec3d4d1d54c35781ea02",
+          "Digests": [
+            {
+              "Digest": "sha1:9e92e038f4ea37f413feec3d4d1d54c35781ea02",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/jvm/java-27-openjdk/lib/libawt_xawt.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjawt.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjsound.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libsplashscreen.so",
+            "var/lib/db/sbom/openjdk-27-jre-27.0.1.1-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "openjdk-27-jre-headless@27.0.1.1-r2",
+          "Name": "openjdk-27-jre-headless",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/openjdk-27-jre-headless@27.0.1.1-r2?arch=aarch64\u0026distro=20230201",
+            "UID": "7f43161f6aaad3b6"
+          },
+          "Version": "27.0.1.1-r2",
+          "Arch": "aarch64",
+          "SrcName": "openjdk-27",
+          "SrcVersion": "27.0.1.1-r2",
+          "Licenses": [
+            "GPL-2.0-only WITH Classpath-exception-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "freetype@2.15.0-r0",
+            "glibc-2.44@2.44-r35",
+            "java-cacerts@20261118-r0",
+            "ld-linux-2.44@2.44-r35",
+            "libfontconfig1@2.18.4-r0",
+            "libjpeg-turbo@3.2.1-r1",
+            "liblcms2-2@2.20-r2",
+            "zlib@1.4-r1"
+          ],
+          "Layer": {
+            "Digest": "sha256:f5dd5177ba4882f04e1eb231e57e945a3a8dd58ddf44ac474ff6c2961dc7bb97",
+            "DiffID": "sha256:eff9b307b900549be889c59f8143f0837d49f56e39edf6db17313be40d60e2e8"
+          },
+          "Digest": "sha1:627221f63adb94eff1f956c093a1ec73a9efa056",
+          "Digests": [
+            {
+              "Digest": "sha1:627221f63adb94eff1f956c093a1ec73a9efa056",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/jvm/java-27-openjdk/jre",
+            "usr/lib/jvm/java-27-openjdk/release",
+            "usr/lib/jvm/java-27-openjdk/bin/java",
+            "usr/lib/jvm/java-27-openjdk/bin/jfr",
+            "usr/lib/jvm/java-27-openjdk/bin/jwebserver",
+            "usr/lib/jvm/java-27-openjdk/bin/keytool",
+            "usr/lib/jvm/java-27-openjdk/bin/rmiregistry",
+            "usr/lib/jvm/java-27-openjdk/conf/jaxp-strict.properties.template",
+            "usr/lib/jvm/java-27-openjdk/conf/jaxp.properties",
+            "usr/lib/jvm/java-27-openjdk/conf/logging.properties",
+            "usr/lib/jvm/java-27-openjdk/conf/net.properties",
+            "usr/lib/jvm/java-27-openjdk/conf/sound.properties",
+            "usr/lib/jvm/java-27-openjdk/conf/management/jmxremote.access",
+            "usr/lib/jvm/java-27-openjdk/conf/management/jmxremote.password.template",
+            "usr/lib/jvm/java-27-openjdk/conf/management/management.properties",
+            "usr/lib/jvm/java-27-openjdk/conf/security/java.security",
+            "usr/lib/jvm/java-27-openjdk/conf/security/policy/README.txt",
+            "usr/lib/jvm/java-27-openjdk/conf/security/policy/limited/default_US_export.policy",
+            "usr/lib/jvm/java-27-openjdk/conf/security/policy/limited/default_local.policy",
+            "usr/lib/jvm/java-27-openjdk/conf/security/policy/limited/exempt_local.policy",
+            "usr/lib/jvm/java-27-openjdk/conf/security/policy/unlimited/default_US_export.policy",
+            "usr/lib/jvm/java-27-openjdk/conf/security/policy/unlimited/default_local.policy",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/c-libutl.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/cldr.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/gcc.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/icu.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/public_suffix.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/siphash.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.base/unicode.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.compiler/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.compiler/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.compiler/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.datatransfer/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.datatransfer/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/colorimaging.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/harfbuzz.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/mesa3d.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/pipewire.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.desktop/xwd.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.instrument/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.instrument/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.instrument/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.logging/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.logging/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.logging/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.management/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.management/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.management/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.management.rmi/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.management.rmi/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.naming/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.naming/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.naming/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.net.http/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.net.http/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.net.http/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.prefs/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.prefs/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.prefs/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.rmi/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.rmi/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.rmi/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.scripting/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.scripting/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.scripting/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.se/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.se/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.se/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.security.jgss/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.security.jgss/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.security.sasl/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.security.sasl/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.smartcardio/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.smartcardio/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.smartcardio/pcsclite.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.sql/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.sql/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.sql/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.sql.rowset/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.sql.rowset/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.transaction.xa/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.transaction.xa/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/bcel.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/dom.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/jcup.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/schema10part1.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/schema10part2.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xalan.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xerces.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xhtml10.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xhtml10schema.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xhtml11.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xhtml11schema.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xmlspec.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml/xmlxsd.md",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml.crypto/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml.crypto/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/java.xml.crypto/santuario.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.accessibility/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.accessibility/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.charsets/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.charsets/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.cryptoki/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.cryptoki/pkcs11wrapper.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.crypto.ec/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.dynalink/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.dynalink/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.dynalink/dynalink.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.httpserver/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.httpserver/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.incubator.vector/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.incubator.vector/sleef.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.jdwp.agent/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.jfr/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.jfr/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.localedata/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.localedata/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.localedata/cldr.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.localedata/thaidict.md",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management.agent/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management.agent/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.management.jfr/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.naming.dns/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.naming.rmi/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.net/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.net/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.net/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.nio.mapmode/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.sctp/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.sctp/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.security.auth/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.security.auth/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.security.jgss/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.unsupported/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.unsupported/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.xml.dom/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.zipfs/ASSEMBLY_EXCEPTION",
+            "usr/lib/jvm/java-27-openjdk/legal/jdk.zipfs/LICENSE",
+            "usr/lib/jvm/java-27-openjdk/lib/classlist",
+            "usr/lib/jvm/java-27-openjdk/lib/jexec",
+            "usr/lib/jvm/java-27-openjdk/lib/jrt-fs.jar",
+            "usr/lib/jvm/java-27-openjdk/lib/jspawnhelper",
+            "usr/lib/jvm/java-27-openjdk/lib/jvm.cfg",
+            "usr/lib/jvm/java-27-openjdk/lib/libawt.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libawt_headless.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libdt_socket.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libextnet.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libfontmanager.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libinstrument.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libj2gss.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libj2pcsc.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libj2pkcs11.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjava.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjavajpeg.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjdwp.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjimage.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjli.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libjsig.so",
+            "usr/lib/jvm/java-27-openjdk/lib/liblcms.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libmanagement.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libmanagement_agent.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libmanagement_ext.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libmlib_image.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libnet.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libnio.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libprefs.so",
+            "usr/lib/jvm/java-27-openjdk/lib/librmi.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libsctp.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libsleef.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libsyslookup.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libverify.so",
+            "usr/lib/jvm/java-27-openjdk/lib/libzip.so",
+            "usr/lib/jvm/java-27-openjdk/lib/modules",
+            "usr/lib/jvm/java-27-openjdk/lib/psfont.properties.ja",
+            "usr/lib/jvm/java-27-openjdk/lib/psfontj2d.properties",
+            "usr/lib/jvm/java-27-openjdk/lib/tzdb.dat",
+            "usr/lib/jvm/java-27-openjdk/lib/jfr/default.jfc",
+            "usr/lib/jvm/java-27-openjdk/lib/jfr/profile.jfc",
+            "usr/lib/jvm/java-27-openjdk/lib/security/blocked.certs",
+            "usr/lib/jvm/java-27-openjdk/lib/security/cacerts",
+            "usr/lib/jvm/java-27-openjdk/lib/security/public_suffix_list.dat",
+            "usr/lib/jvm/java-27-openjdk/lib/server/classes.jsa",
+            "usr/lib/jvm/java-27-openjdk/lib/server/classes_nocoh.jsa",
+            "usr/lib/jvm/java-27-openjdk/lib/server/classes_nocoops.jsa",
+            "usr/lib/jvm/java-27-openjdk/lib/server/classes_nocoops_nocoh.jsa",
+            "usr/lib/jvm/java-27-openjdk/lib/server/libjsig.so",
+            "usr/lib/jvm/java-27-openjdk/lib/server/libjvm.so",
+            "var/lib/db/sbom/openjdk-27-jre-headless-27.0.1.1-r2.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "openssl-4.0-libcrypto@4.0.4-r5",
+          "Name": "openssl-4.0-libcrypto",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r5?arch=aarch64\u0026distro=20230201",
+            "UID": "90a3faeeff7c6e0a"
+          },
+          "Version": "4.0.4-r5",
+          "Arch": "aarch64",
+          "SrcName": "openssl-4.0",
+          "SrcVersion": "4.0.4-r5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "PQC-MLDSA@1-r0",
+            "PQC-MLKEM@1-r0",
+            "PQC-SLHDSA@1-r0",
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libbrotlidec1@1.2.1-r4",
+            "libbrotlienc1@1.2.1-r4",
+            "openssl-provider-legacy-allowed@4.1.1-r1",
+            "wolfi-openssl-cbom@1-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:4301d12819c8eb52db526cce576c6a315bb208f4cf35b9a010cbabc9e62970c2",
+            "DiffID": "sha256:0ad1d83fe28fca4508eefc417988e128496cb5f8039daa0098038af4ee585da8"
+          },
+          "Digest": "sha1:6c2f05c59eb2e88af9a9058f4738f7dcb9740cd2",
+          "Digests": [
+            {
+              "Digest": "sha1:6c2f05c59eb2e88af9a9058f4738f7dcb9740cd2",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/ca.cnf",
+            "etc/ssl/openssl.cnf",
+            "usr/lib/libcrypto.so.4",
+            "var/lib/db/sbom/openssl-4.0-libcrypto-4.0.4-r5.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "openssl-provider-legacy-allowed@4.1.1-r1",
+          "Name": "openssl-provider-legacy-allowed",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r1?arch=aarch64\u0026distro=20230201",
+            "UID": "537d3dc5e5fb9bc7"
+          },
+          "Version": "4.1.1-r1",
+          "Arch": "aarch64",
+          "SrcName": "openssl-provider-legacy-allowed",
+          "SrcVersion": "4.1.1-r1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:10a412b2deeaa254ec7ed1ce72f236cf6f48924b",
+          "Digests": [
+            {
+              "Digest": "sha1:10a412b2deeaa254ec7ed1ce72f236cf6f48924b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/ossl-modules/legacy.so",
+            "usr/lib/ossl-modules-3/legacy.so",
+            "usr/lib/ossl-modules-4/legacy.so",
+            "var/lib/db/sbom/openssl-provider-legacy-allowed-4.1.1-r1.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "p11-kit@0.26.6-r0",
+          "Name": "p11-kit",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/p11-kit@0.26.6-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "45c53b171139c1be"
+          },
+          "Version": "0.26.6-r0",
+          "Arch": "aarch64",
+          "SrcName": "p11-kit",
+          "SrcVersion": "0.26.6-r0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libffi@3.8.3-r0",
+            "libtasn1@4.21.0-r10"
+          ],
+          "Layer": {
+            "Digest": "sha256:7a8029fd7cd5e0f74051981064eb253d9fb8e353b285beb7527dd3bb70d1a57c",
+            "DiffID": "sha256:b5e8af97bd15635bdbe3552a5adac8257e36c979f189b3ec7cdad87d1fcca6a6"
+          },
+          "Digest": "sha1:b7fa791de694db1e471b07227fdef62a30f6aa01",
+          "Digests": [
+            {
+              "Digest": "sha1:b7fa791de694db1e471b07227fdef62a30f6aa01",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/pkcs11/pkcs11.conf.example",
+            "usr/bin/p11-kit",
+            "usr/lib/libp11-kit.so.0",
+            "usr/lib/libp11-kit.so.0.4.12",
+            "usr/libexec/p11-kit/p11-kit-remote",
+            "usr/libexec/p11-kit/trust-extract-compat",
+            "usr/share/doc/p11-kit/pkcs11.conf.example",
+            "usr/share/zsh/site-functions/_p11-kit",
+            "usr/share/zsh/site-functions/_trust",
+            "var/lib/db/sbom/p11-kit-0.26.6-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "p11-kit-trust@0.26.6-r0",
+          "Name": "p11-kit-trust",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/p11-kit-trust@0.26.6-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "6634c3b66edbc624"
+          },
+          "Version": "0.26.6-r0",
+          "Arch": "aarch64",
+          "SrcName": "p11-kit",
+          "SrcVersion": "0.26.6-r0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "libtasn1@4.21.0-r10",
+            "p11-kit@0.26.6-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:7a8029fd7cd5e0f74051981064eb253d9fb8e353b285beb7527dd3bb70d1a57c",
+            "DiffID": "sha256:b5e8af97bd15635bdbe3552a5adac8257e36c979f189b3ec7cdad87d1fcca6a6"
+          },
+          "Digest": "sha1:fffc02b52619cdcb68ca9061f22e7bd048f7d172",
+          "Digests": [
+            {
+              "Digest": "sha1:fffc02b52619cdcb68ca9061f22e7bd048f7d172",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/trust",
+            "usr/lib/pkcs11/p11-kit-trust.so",
+            "usr/share/p11-kit/modules/p11-kit-trust.module",
+            "var/lib/db/sbom/p11-kit-trust-0.26.6-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ttf-dejavu@2.37-r11",
+          "Name": "ttf-dejavu",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/ttf-dejavu@2.37-r11?arch=aarch64\u0026distro=20230201",
+            "UID": "97ebab8dcfd38728"
+          },
+          "Version": "2.37-r11",
+          "Arch": "aarch64",
+          "SrcName": "ttf-dejavu",
+          "SrcVersion": "2.37-r11",
+          "Licenses": [
+            "Bitstream-Vera"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:de5ce342becaf7237fd242e8dc7eae3a5f29bb33c6818d5f7c5c4f5993eeb040",
+            "DiffID": "sha256:729d412da52a2f87e688b9fa1505d508921a6152551c24839014eb736c8fbc47"
+          },
+          "Digest": "sha1:b17684b8c0460caa1311c551dd6a651dcd5cbd9f",
+          "Digests": [
+            {
+              "Digest": "sha1:b17684b8c0460caa1311c551dd6a651dcd5cbd9f",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans-mono.conf",
+            "etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans.conf",
+            "etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-serif.conf",
+            "etc/fonts/conf.avail/20-unhint-small-dejavu-sans-mono.conf",
+            "etc/fonts/conf.avail/20-unhint-small-dejavu-sans.conf",
+            "etc/fonts/conf.avail/20-unhint-small-dejavu-serif.conf",
+            "etc/fonts/conf.avail/57-dejavu-sans-mono.conf",
+            "etc/fonts/conf.avail/57-dejavu-sans.conf",
+            "etc/fonts/conf.avail/57-dejavu-serif.conf",
+            "etc/fonts/conf.avail/58-dejavu-lgc-sans-mono.conf",
+            "etc/fonts/conf.avail/58-dejavu-lgc-sans.conf",
+            "etc/fonts/conf.avail/58-dejavu-lgc-serif.conf",
+            "etc/fonts/conf.d/57-dejavu-sans-mono.conf",
+            "etc/fonts/conf.d/57-dejavu-sans.conf",
+            "etc/fonts/conf.d/57-dejavu-serif.conf",
+            "etc/fonts/conf.d/58-dejavu-lgc-sans-mono.conf",
+            "etc/fonts/conf.d/58-dejavu-lgc-sans.conf",
+            "etc/fonts/conf.d/58-dejavu-lgc-serif.conf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSans-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSans-BoldOblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSans-ExtraLight.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSans-Oblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSans.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansCondensed-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansCondensed-BoldOblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansCondensed-Oblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansCondensed.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansMono-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansMono-BoldOblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansMono-Oblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSansMono.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerif-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerif-BoldItalic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerif-Italic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerif.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerifCondensed-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerifCondensed-BoldItalic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerifCondensed-Italic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuLGCSerifCondensed.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuMathTeXGyre.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSans-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSans-BoldOblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSans-ExtraLight.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSans-Oblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSans.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansCondensed-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansCondensed-BoldOblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansCondensed-Oblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansCondensed.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansMono-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansMono-BoldOblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansMono-Oblique.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSansMono.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerif-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerif-BoldItalic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerif-Italic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerif.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerifCondensed-Bold.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerifCondensed-BoldItalic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerifCondensed-Italic.ttf",
+            "usr/share/fonts/ttf-dejavu/DejaVuSerifCondensed.ttf",
+            "var/lib/db/sbom/ttf-dejavu-2.37-r11.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "wolfi-baselayout@20230201-r31",
+          "Name": "wolfi-baselayout",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=aarch64\u0026distro=20230201",
+            "UID": "9859e9fc9dcd4f62"
+          },
+          "Version": "20230201-r31",
+          "Arch": "aarch64",
+          "SrcName": "wolfi-baselayout",
+          "SrcVersion": "20230201-r31",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "ca-certificates-bundle@20261118-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:ad14ff96b6c1571119761cabdaaaaddd2f208637",
+          "Digests": [
+            {
+              "Digest": "sha1:ad14ff96b6c1571119761cabdaaaaddd2f208637",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin",
+            "lib",
+            "lib64",
+            "sbin",
+            "etc/group",
+            "etc/host.conf",
+            "etc/hosts",
+            "etc/mtab",
+            "etc/nsswitch.conf",
+            "etc/os-release",
+            "etc/passwd",
+            "etc/profile",
+            "etc/protocols",
+            "etc/services",
+            "etc/shadow",
+            "etc/shells",
+            "etc/profile.d/locale.sh",
+            "etc/secfixes.d/wolfi",
+            "usr/lib64",
+            "usr/sbin",
+            "usr/tmp",
+            "usr/local/lib64",
+            "var/lock",
+            "var/run",
+            "var/lib/db/sbom/wolfi-baselayout-20230201-r31.spdx.json",
+            "var/spool/mail"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "wolfi-openssl-cbom@1-r0",
+          "Name": "wolfi-openssl-cbom",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/wolfi-openssl-cbom@1-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "6ed1f3e137fed8a8"
+          },
+          "Version": "1-r0",
+          "Arch": "aarch64",
+          "SrcName": "wolfi-openssl-cbom",
+          "SrcVersion": "1-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "wolfi",
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:624d2e371a1b1397bca9ee08a8a84f77e22ba0b5",
+          "Digests": [
+            {
+              "Digest": "sha1:624d2e371a1b1397bca9ee08a8a84f77e22ba0b5",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "var/lib/db/sbom/wolfi-openssl-cbom-1-r0.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "zlib@1.4-r1",
+          "Name": "zlib",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/zlib@1.4-r1?arch=aarch64\u0026distro=20230201",
+            "UID": "e324c081a8189d5f"
+          },
+          "Version": "1.4-r1",
+          "Arch": "aarch64",
+          "SrcName": "zlib",
+          "SrcVersion": "1.4-r1",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r35",
+            "ld-linux-2.44@2.44-r35",
+            "wolfi-baselayout@20230201-r31"
+          ],
+          "Layer": {
+            "Digest": "sha256:36ed08fc1b24e6e11cba93000eafd87d98c6a96537ae9b54c271f8307cd1ac0b",
+            "DiffID": "sha256:7cade280ae13a3e711daeb9caceca25d24ca63cf8518fc10fb4ee84d3ce5989a"
+          },
+          "Digest": "sha1:2183b96bbad35c8d7dabf48b06db1051f67cbffb",
+          "Digests": [
+            {
+              "Digest": "sha1:2183b96bbad35c8d7dabf48b06db1051f67cbffb",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libz.so.1",
+            "usr/lib/libz.so.1.4",
+            "var/lib/db/sbom/zlib-1.4-r1.spdx.json"
+          ],
+          "AnalyzedBy": "apk"
+        }
+      ]
+    }
+  ]
+}
