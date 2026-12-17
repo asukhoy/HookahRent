@@ -48,9 +48,14 @@ public class ApiExceptionHandler {
         return reply(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "UNSUPPORTED_MEDIA_TYPE", "Send application/json.");
     }
 
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<ApiError> conflict() {
+        return reply(HttpStatus.CONFLICT, "CONFLICT", "Конфликт данных или нарушение ограничения.");
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> unexpectedError(Exception error) {
-        LOG.error("Unhandled API error", error);
+        LOG.error("request={} error={}",org.slf4j.MDC.get("requestId"),error.getClass().getName());
         return reply(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "The request could not be handled.");
     }
 

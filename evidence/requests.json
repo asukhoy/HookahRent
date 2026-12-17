@@ -1,0 +1,1092 @@
+[
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api HTTP/1.1",
+    "Status": 0,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth HTTP/1.1",
+    "Status": 0,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/register HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/v3/api-docs HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/v3 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/swagger-ui/index.html HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/swagger-ui HTTP/1.1",
+    "Status": 0,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 429,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/partners HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/accounts/6/block HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts/6 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts/4 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/points HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/disputes HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/points HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/tariffs HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 500,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 429,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/accounts/4/debt/clear HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts/4 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts/4/debt HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/accounts/4/debt/clear HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/points HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "PUT http://127.0.0.1:52650/api/admin/points/PT-0003 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/points HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/kits HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "PUT http://127.0.0.1:52650/api/admin/kits/KIT-0059 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/kits HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/kits/KIT-0059/move HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/kits/KIT-0059 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/kits/KIT-0059 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/tariffs HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "PUT http://127.0.0.1:52650/api/admin/tariffs/TF-NEW HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/tariffs HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "DELETE http://127.0.0.1:52650/api/admin/kits/KIT-0059 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/kits/KIT-0059 HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "DELETE http://127.0.0.1:52650/api/admin/points/PT-0003 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/points/PT-0003 HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "DELETE http://127.0.0.1:52650/api/admin/tariffs/TF-NEW HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/tariffs/TF-NEW HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/register HTTP/1.1",
+    "Status": 400,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/6 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 400,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/kits/KIT-0013/sanitation HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits/KIT-0013 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/kits/KIT-0013/sanitation HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/register HTTP/1.1",
+    "Status": 400,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 400,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/register HTTP/1.1",
+    "Status": 400,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/11 HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings/11/cancel HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/bookings/11 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/rentals/11/disputes HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/11 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/11 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings/11/cancel HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts HTTP/1.1",
+    "Status": 401,
+    "Authenticated": false
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/accounts HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/partner/kits HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 403,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 400,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/12 HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/audit-events HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/register HTTP/1.1",
+    "Status": 429,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/audit-events HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/security-events HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/rentals/14/disputes HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/14 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/disputes/1/resolve HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/disputes HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/disputes/1 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/rentals/14/close HTTP/1.1",
+    "Status": 400,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/rentals HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/rentals/14 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/rentals/14/close HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/kits/KIT-0013/sanitation HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 400,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/kits/KIT-0013/sanitation HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/return HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "PUT http://127.0.0.1:52650/api/admin/partners/2/point HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/partners HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/partners/2 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/accounts/4/block HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/accounts/4/unblock HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 401,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/auth/login HTTP/1.1",
+    "Status": 200,
+    "Authenticated": false
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/rentals/19/disputes HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals/19 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/disputes/2/resolve HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/admin/disputes/2 HTTP/1.1",
+    "Status": 0,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/admin/disputes/2/resolve HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/disputes HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/auth/me HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "GET http://127.0.0.1:52650/api/rentals HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 409,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/bookings HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 200,
+    "Authenticated": true
+  },
+  {
+    "Request": "POST http://127.0.0.1:52650/api/partner/issue HTTP/1.1",
+    "Status": 404,
+    "Authenticated": true
+  }
+]

@@ -11,10 +11,10 @@ import tools.jackson.databind.ObjectMapper;
 /** Keeps errors raised before controllers consistent with the HTTP error contract. */
 @Component
 public class ApiErrorWriter {
-    private final ObjectMapper mapper;
+    private final tools.jackson.databind.ObjectWriter writer;
 
     public ApiErrorWriter(ObjectMapper mapper) {
-        this.mapper = mapper;
+        this.writer=mapper.writerFor(ApiError.class);
     }
 
     public void write(HttpServletResponse response, HttpStatus status, String code, String message)
@@ -22,6 +22,6 @@ public class ApiErrorWriter {
         response.setStatus(status.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        mapper.writeValue(response.getWriter(), new ApiError(code, message));
+        writer.writeValue(response.getWriter(), new ApiError(code, message));
     }
 }

@@ -16,3 +16,5 @@ FROM (VALUES
      ) AS v (code, point_code, status)
 JOIN point p ON p.code = v.point_code
 ON CONFLICT (code) DO NOTHING;
+INSERT INTO tariff(code,name,currency,hourly_rate,cost_cap,max_duration_hours,loss_fee,late_return_fee)
+VALUES ('TF-BASE','Базовый','RUB',150,1500,24,10000,500) ON CONFLICT(code) DO NOTHING;

@@ -1,0 +1,78 @@
+{
+  "version": "2.17.1",
+  "site": "http://127.0.0.1:52282",
+  "alerts": [
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10111"
+    },
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10111"
+    },
+    {
+      "name": "Session Management Response Identified",
+      "risk": "Informational",
+      "confidence": "Medium",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10112"
+    },
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10111"
+    },
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10111"
+    },
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10111"
+    },
+    {
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "risk": "Medium",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/swagger-ui/index.html",
+      "pluginId": "10038"
+    },
+    {
+      "name": "Modern Web Application",
+      "risk": "Informational",
+      "confidence": "Medium",
+      "url": "http://127.0.0.1:52282/swagger-ui/index.html",
+      "pluginId": "10109"
+    },
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "Low",
+      "url": "http://127.0.0.1:52282/api/admin/partners",
+      "pluginId": "10111"
+    },
+    {
+      "name": "Authentication Request Identified",
+      "risk": "Informational",
+      "confidence": "High",
+      "url": "http://127.0.0.1:52282/api/auth/login",
+      "pluginId": "10111"
+    }
+  ],
+  "messages": "205",
+  "pending": "0"
+}

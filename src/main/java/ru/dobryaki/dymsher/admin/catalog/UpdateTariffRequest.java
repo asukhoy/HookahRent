@@ -3,7 +3,6 @@ package ru.dobryaki.dymsher.admin.catalog;
 import java.math.BigDecimal;
 import io.swagger.v3.oas.annotations.media.Schema;
 
-@Schema(description = "Full tariff replacement preview. The tariff code from the path remains unchanged.")
 public record UpdateTariffRequest(
         @Schema(requiredMode = Schema.RequiredMode.REQUIRED, example = "Демонстрационный тариф (архив)") String name,
         @Schema(requiredMode = Schema.RequiredMode.REQUIRED, pattern = "^[A-Z]{3}$", example = "RUB") String currency,

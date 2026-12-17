@@ -1,6 +1,11 @@
-# Optional development seed data when combined with the db profile.
-
-spring:
-  sql:
-    init:
-      data-locations: classpath:demo-data.sql
+spring.sql.init.data-locations: classpath:demo-data.sql
+springdoc:
+  api-docs.enabled: true
+  swagger-ui:
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
+    display-request-duration: true
+    validator-url: ""
+    default-models-expand-depth: -1
+    doc-expansion: list

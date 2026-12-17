@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.1.4</version>
         <relativePath/>
     </parent>
 
@@ -18,6 +18,7 @@
     <description>DymSher: hookah kit sharing API</description>
 
     <properties>
+        <start-class>ru.dobryaki.dymsher.DymsherApplication</start-class>
         <java.version>21</java.version>
         <springdoc.version>3.1.1</springdoc.version>
     </properties>
@@ -41,7 +42,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>
@@ -53,6 +54,11 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -61,6 +67,27 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>2.9.1</version>
+                <executions><execution><phase>package</phase><goals><goal>makeBom</goal></goals></execution></executions>
+                <configuration><outputFormat>json</outputFormat><includeTestScope>false</includeTestScope></configuration>
+            </plugin>
+            <plugin>
+                <groupId>com.google.cloud.tools</groupId>
+                <artifactId>jib-maven-plugin</artifactId>
+                <version>3.4.6</version>
+                <configuration>
+                    <from><image>gcr.io/distroless/java21-debian13@sha256:249e69f52732caa6fe4d316fbad209a624ca9652f9c3f61a0dfc91105bdee0e3</image></from>
+                    <to><image>dymsher:ek3-local</image></to>
+                    <container>
+                        <user>10001:10001</user>
+                        <ports><port>8080</port></ports>
+                        <environment><BIND_ADDRESS>0.0.0.0</BIND_ADDRESS></environment>
+                    </container>
+                </configuration>
             </plugin>
         </plugins>
     </build>

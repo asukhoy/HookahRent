@@ -3,7 +3,6 @@ package ru.dobryaki.dymsher.admin.catalog;
 import java.math.BigDecimal;
 import io.swagger.v3.oas.annotations.media.Schema;
 
-@Schema(description = "Simulated tariff creation. Server sets active=true.")
 public record CreateTariffRequest(
         @Schema(requiredMode = Schema.RequiredMode.REQUIRED, pattern = "^TF-[A-Z0-9]+(-[A-Z0-9]+)*$", example = "TF-NEW") String code,
         @Schema(requiredMode = Schema.RequiredMode.REQUIRED, example = "Новый демонстрационный тариф") String name,

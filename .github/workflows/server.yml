@@ -1,0 +1,55 @@
+name: Server verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: dymsher
+          POSTGRES_DB: server_tests
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dymsher -d server_tests"
+          --health-interval 5s --health-timeout 4s --health-retries 10
+    env:
+      TEST_DB_URL: jdbc:postgresql://127.0.0.1:5432/server_tests
+      TEST_DB_USER: dymsher
+      TEST_DB_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run HTTP tests, generate SBOM, build local image and run SpotBugs
+        run: mvn -B -ntp clean verify jib:buildTar com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:spotbugs
+      - name: Scan Git history and working tree
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src zricethezav/gitleaks:v8.30.1 git --redact --log-opts=--all --report-path target/history.json .
+          docker run --rm -v "$PWD:/src" -w /src zricethezav/gitleaks:v8.30.1 dir --redact --report-path target/source.json src
+      - name: Scan application dependencies and container
+        if: always() && hashFiles('target/jib-image.tar') != ''
+        run: |
+          cp target/classes/META-INF/sbom/application.cdx.json target/bom.json
+          docker run --rm -v "$PWD/target:/scan" aquasec/trivy:0.77.0 sbom --format json -o /scan/sca.json /scan/bom.json
+          docker run --rm -v "$PWD/target:/scan" aquasec/trivy:0.77.0 image --scanners vuln --pkg-types os --format json -o /scan/image.json --input /scan/jib-image.tar
+          jq -e '[.Results[]?.Vulnerabilities[]? | select(.Severity=="CRITICAL" or .Severity=="HIGH")] | length==0' target/sca.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: server-${{ github.sha }}
+          path: |
+            target/*.json
+            target/spotbugsXml.xml
+            target/jib-image.digest
+            target/surefire-reports/*.txt
