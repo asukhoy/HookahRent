@@ -21,6 +21,9 @@
         <start-class>ru.dobryaki.dymsher.DymsherApplication</start-class>
         <java.version>21</java.version>
         <springdoc.version>3.1.1</springdoc.version>
+        <jacoco.version>0.8.13</jacoco.version>
+        <!-- Reproducers of open SR/D deviations; run with -Dgroups=known-defect -Dtest.excludedGroups= -->
+        <test.excludedGroups>known-defect</test.excludedGroups>
     </properties>
 
     <dependencies>
@@ -59,6 +62,12 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Used only when TEST_DB_URL is not set and Docker is available. -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -68,6 +77,22 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration><includeTools>false</includeTools></configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <excludedGroups>${test.excludedGroups}</excludedGroups>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution><id>agent</id><goals><goal>prepare-agent</goal></goals></execution>
+                    <execution><id>report</id><phase>verify</phase><goals><goal>report</goal></goals></execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.cyclonedx</groupId>

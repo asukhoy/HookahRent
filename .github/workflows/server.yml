@@ -59,3 +59,4 @@ jobs:
             target/spotbugsXml.xml
             target/*.txt
             target/surefire-reports/*.txt
+            target/site/jacoco/jacoco.csv

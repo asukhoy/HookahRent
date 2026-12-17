@@ -1,0 +1,13 @@
+diff --git a/src/main/java/ru/dobryaki/dymsher/Store.java b/src/main/java/ru/dobryaki/dymsher/Store.java
+index 8c8434e..c0d6ff3 100644
+--- a/src/main/java/ru/dobryaki/dymsher/Store.java
++++ b/src/main/java/ru/dobryaki/dymsher/Store.java
+@@ -50,7 +50,7 @@ class Store {
+ 
+     // Serialize short state transitions across instances in this small deployment.
+     void lock() {
+-        list("select pg_advisory_xact_lock(740721)");
++        // MUTATION M2: no serialization of state changes
+     }
+ 
+     long user() {

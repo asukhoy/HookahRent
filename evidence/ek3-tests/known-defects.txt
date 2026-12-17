@@ -1,0 +1,11 @@
+# 51fd698 · mvn test -Dgroups=known-defect -Dtest.excludedGroups= -Dtest=KnownDefectsTest,ProdProfileTest   (expected to FAIL)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.314 s <<< FAILURE! -- in SR-DS-05/15 · профиль prod
+[ERROR]   KnownDefectsTest.blockedPartnerInFlightGets401:90->ApiTestBase.expect:184 {"code":"NOT_FOUND","message":"Объект не найден","requestId":"…"} ==> expected: <401> but was: <404>
+[ERROR]   KnownDefectsTest.correctionOfPaidLateRentalKeepsDebtCleared:123 the already settled late fee became a debt again ==> expected: <false> but was: <true>
+[ERROR]   KnownDefectsTest.returnOfBookedRentalIs409:39->ApiTestBase.expect:184 {"code":"NOT_FOUND","message":"Объект не найден","requestId":"…"} ==> expected: <409> but was: <404>
+[ERROR]   KnownDefectsTest.sanitationOfRentedKitIs409:46->ApiTestBase.expect:184 {"code":"NOT_FOUND","message":"Объект не найден","requestId":"…"} ==> expected: <409> but was: <404>
+[ERROR]   KnownDefectsTest.unexpectedErrorIsLoggedWithStackTrace:69 root cause is logged ==> expected: <true> but was: <false>
+[ERROR]   ProdProfileTest.healthAndDiscoveryRootAnswer404:91->ApiTestBase.expect:184 {"code":"FORBIDDEN","message":"Доступ запрещён","requestId":"…"} ==> expected: <404> but was: <403>
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0
+
+# e8cdb33 · same command: D1-D5 failed identically; D6 (health listed groups) failed there and passes since 51fd698

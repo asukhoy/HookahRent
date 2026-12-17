@@ -22,12 +22,15 @@ import java.util.concurrent.*;
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"spring.profiles.active=dev", "server.address=127.0.0.1"})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+// The schema is dropped in cleanup(); without closing the context its scheduled maintain() keeps
+// running against the dropped schema and takes the shared advisory lock during later classes.
+@org.springframework.test.annotation.DirtiesContext
 class ServerTest {
     static final String SCHEMA = "test_" + UUID.randomUUID().toString().replace("-", "");
     static final String PASSWORD = UUID.randomUUID().toString();
-    static final String URL = System.getenv("TEST_DB_URL");
-    static final String USER = System.getenv("TEST_DB_USER");
-    static final String PASS = System.getenv("TEST_DB_PASSWORD");
+    static final String URL = TestDatabase.url();
+    static final String USER = TestDatabase.user();
+    static final String PASS = TestDatabase.password();
     static final String KEY =
             Base64.getEncoder().encodeToString(new java.security.SecureRandom().generateSeed(32));
 

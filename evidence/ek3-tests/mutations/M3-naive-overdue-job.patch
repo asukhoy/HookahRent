@@ -1,0 +1,33 @@
+diff --git a/src/main/java/ru/dobryaki/dymsher/Rentals.java b/src/main/java/ru/dobryaki/dymsher/Rentals.java
+index bc370a7..2c6d6a9 100644
+--- a/src/main/java/ru/dobryaki/dymsher/Rentals.java
++++ b/src/main/java/ru/dobryaki/dymsher/Rentals.java
+@@ -236,7 +236,6 @@ window_start=case when point_code_guard.window_start<=now()-interval '10 minutes
+ 
+     @Scheduled(fixedDelay = 30000)
+     public void maintain() {
+-        db.lock();
+         db.update("delete from registration_event where at_time<now()-interval '1 hour'");
+         db.update("delete from security_event where at_time<now()-interval '30 days'");
+         db.update("delete from login_attempt where occurred_at<now()-interval '15 minutes'");
+@@ -245,14 +244,13 @@ window_start=case when point_code_guard.window_start<=now()-interval '10 minutes
+ with expired as (update rental set status='CANCELLED' where status='BOOKED' and booking_expires_at<=now() returning kit_id)
+ update kit set status='READY' where id in (select kit_id from expired)
+ """);
++        // MUTATION M3: select first, then write the transition by id only, outside the lock
+         for (var r :
+-                db.list(
+-                        "update rental set status='OVERDUE',cost="
+-                                + PRICE
+-                                + ",penalty=loss_fee where status='ACTIVE' and "
+-                                + LATE
+-                                + " returning client_id,kit_id")) {
+-            db.update("update kit set status='LOST' where id=?", r.get("kit_id"));
++                db.list("select id,client_id,kit_id from rental where status='ACTIVE' and " + LATE)) {
++            db.update(
++                    "update rental set status='OVERDUE',cost=" + PRICE + ",penalty=loss_fee where id=?",
++                    r.get("id"));
++            db.update("update kit set status='LOST',point_id=null where id=?", r.get("kit_id"));
+             db.update("update app_user set has_debt=true where id=?", r.get("client_id"));
+         }
+     }

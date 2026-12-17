@@ -1,0 +1,22 @@
+# EK3 test runs · local · PostgreSQL 16.16 (postgres:16-alpine@sha256:e7642ac3…) · OpenJDK 21.0.12.1 · Maven 3.8.7 · Docker 28.0.1
+
+## Candidate: 51fd698 + tests/ek3-coverage (src/main identical to 51fd698)
+final full run · mvn -B clean verify · Tests run: 132, Failures: 0, Errors: 0, Skipped: 0 · BUILD SUCCESS
+targeted (affected by 51fd698 and test edits) · RouteMatrixTest,ProdProfileTest,AuditAndSecurityLogTest,StartupKeyTest,ServerTest · Tests run: 51, Failures: 1, Errors: 0, Skipped: 0
+  -> 1 failure: /actuator (root) answers 403 to a signed-in user; split out as D7, ProdProfileTest re-run: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+author's tests alone with coverage · mvn -Dtest=ServerTest test jacoco:report (fresh jacoco.exec) · Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+known-defect · Tests run: 6, Failures: 6, Errors: 0, Skipped: 0 (expected: all fail, see known-defects.txt)
+mutations M1-M3 · see mutations/results.txt (a first M1 attempt was interrupted by the user; src/main was restored and M1 re-run)
+
+## Earlier base: e8cdb33 (before rebasing onto 51fd698)
+untouched e8cdb33, original tests · mvn -B clean verify · Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+first full run of new tests · Tests run: 131, Failures: 0, Errors: 0, Skipped: 0 -> first attempt had 2 failures (test error in tenDenialsRaiseWarn; health groups = D6), both resolved before this run
+mvn "-Dtest=ServerTest#ownerOnly" test · Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+race repetition 1 (each new race test is @RepeatedTest(3)) · Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+race repetition 2 (each new race test is @RepeatedTest(3)) · Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+race repetition 3 (each new race test is @RepeatedTest(3)) · Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+race repetition 4 (each new race test is @RepeatedTest(3)) · Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+race repetition 5 (each new race test is @RepeatedTest(3)) · Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+  (repetition 5 was interrupted by the user once and re-run)
+Testcontainers fallback without TEST_DB_URL · container postgres:16-alpine started in PT3.03S · Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+M3 applied, original ServerTest#simultaneousReturnAndDeadline 10 runs · 10 of 10 passed (not repeated on 51fd698: Store, Rentals, Cases, schema.sql and that test are unchanged)

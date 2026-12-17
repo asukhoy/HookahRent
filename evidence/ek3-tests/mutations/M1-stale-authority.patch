@@ -1,0 +1,27 @@
+diff --git a/src/main/java/ru/dobryaki/dymsher/Store.java b/src/main/java/ru/dobryaki/dymsher/Store.java
+index 8c8434e..329c6b3 100644
+--- a/src/main/java/ru/dobryaki/dymsher/Store.java
++++ b/src/main/java/ru/dobryaki/dymsher/Store.java
+@@ -58,14 +58,16 @@ class Store {
+     }
+ 
+     Map<String, Object> actor() {
+-        lock();
+         var auth = SecurityContextHolder.getContext().getAuthentication();
+         list("select set_config('dymsher.actor',?,true)", auth.getName());
+-        return one(
+-                "select id,role,partner_point_id,has_debt from app_user where id=? and"
+-                        + " status='ACTIVE' and token_version=?",
+-                user(),
+-                auth.getDetails());
++        var account =
++                one(
++                        "select id,role,partner_point_id,has_debt from app_user where id=? and"
++                                + " status='ACTIVE' and token_version=?",
++                        user(),
++                        auth.getDetails());
++        lock(); // MUTATION M1: authority is read before waiting for the lock
++        return account;
+     }
+ 
+     long point() {

@@ -1,0 +1,39 @@
+## M1 on 51fd698 (M1-stale-authority.patch)
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.61 s -- in ru.dobryaki.dymsher.ServerTest
+Tests run: 12, Failures: 12, Errors: 0, Skipped: 0, Time elapsed: 11.95 s <<< FAILURE! -- in T-07 · SR-DS-02/16 · D-01 · смена полномочий во время ожидания запроса
+  StaleAuthorityRaceTest.adminBlockQueuedAheadOfIssue:153->ApiTestBase.expect:184 {"kit":{"code":"KIT-1078","status":"IN_RENT"},"rentalId":7} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.adminBlockQueuedAheadOfIssue:153->ApiTestBase.expect:184 {"kit":{"code":"KIT-1093","status":"IN_RENT"},"rentalId":9} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.adminBlockQueuedAheadOfIssue:153->ApiTestBase.expect:184 {"kit":{"code":"KIT-1119","status":"IN_RENT"},"rentalId":11} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.adminReassignmentQueuedAheadOfIssue:127->ApiTestBase.expect:184 {"kit":{"code":"KIT-1135","status":"IN_RENT"},"rentalId":13} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.adminReassignmentQueuedAheadOfIssue:127->ApiTestBase.expect:184 {"kit":{"code":"KIT-1156","status":"IN_RENT"},"rentalId":15} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.adminReassignmentQueuedAheadOfIssue:127->ApiTestBase.expect:184 {"kit":{"code":"KIT-1170","status":"IN_RENT"},"rentalId":17} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.blockCommittedWhileIssueWaits:100->ApiTestBase.expect:184 {"kit":{"code":"KIT-1197","status":"IN_RENT"},"rentalId":19} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.blockCommittedWhileIssueWaits:100->ApiTestBase.expect:184 {"kit":{"code":"KIT-1216","status":"IN_RENT"},"rentalId":21} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.blockCommittedWhileIssueWaits:100->ApiTestBase.expect:184 {"kit":{"code":"KIT-1234","status":"IN_RENT"},"rentalId":23} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.reassignmentCommittedWhileIssueWaits:69->ApiTestBase.expect:184 {"kit":{"code":"KIT-1010","status":"IN_RENT"},"rentalId":1} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.reassignmentCommittedWhileIssueWaits:69->ApiTestBase.expect:184 {"kit":{"code":"KIT-1032","status":"IN_RENT"},"rentalId":3} ==> expected: <404> but was: <200>
+  StaleAuthorityRaceTest.reassignmentCommittedWhileIssueWaits:69->ApiTestBase.expect:184 {"kit":{"code":"KIT-1055","status":"IN_RENT"},"rentalId":5} ==> expected: <404> but was: <200>
+Tests run: 14, Failures: 12, Errors: 0, Skipped: 0
+
+## M2 on 51fd698 (M2-no-serialization.patch)
+Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 20.67 s <<< FAILURE! -- in SR-DS-13/20 · расчёты, споры и санитарный цикл
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.575 s -- in T-04/05 · D-02 · оба порядка конкурирующих переходов
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.491 s -- in ru.dobryaki.dymsher.ServerTest
+Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 4.400 s <<< FAILURE! -- in T-03 · SR-DS-09 · D-03 · лимит неверных кодов общий для точки
+  BillingAndDisputeTest.concurrentDecisionsHaveOneWinner:178->ApiTestBase.expect:184 {"id":1,"rental_id":1,"description":"Списание неверно","status":"REJECTED","created_at":"…","decision":"Отклонено","resolved_by":8,"resolved_at":"…"} ==> expected: <409> but was: <200>
+  BillingAndDisputeTest.concurrentDecisionsHaveOneWinner:178->ApiTestBase.expect:184 {"id":2,"rental_id":2,"description":"Списание неверно","status":"REJECTED","created_at":"…","decision":"Отклонено","resolved_by":12,"resolved_at":"…"} ==> expected: <409> but was: <200>
+  BillingAndDisputeTest.concurrentDecisionsHaveOneWinner:178->ApiTestBase.expect:184 {"id":3,"rental_id":3,"description":"Списание неверно","status":"REJECTED","created_at":"…","decision":"Отклонено","resolved_by":16,"resolved_at":"…"} ==> expected: <409> but was: <200>
+  PointCodeLimitTest.parallelWrongCodesLockOnlyTheirPoint:59 codes checked: [404, 404, 404, 404, 404, 404, 404, 404] ==> expected: <5> but was: <8>
+  PointCodeLimitTest.parallelWrongCodesLockOnlyTheirPoint:59 codes checked: [404, 404, 404, 404, 404, 404, 404, 404] ==> expected: <5> but was: <8>
+  PointCodeLimitTest.parallelWrongCodesLockOnlyTheirPoint:59 codes checked: [404, 404, 404, 404, 404, 404, 404, 404] ==> expected: <5> but was: <8>
+Tests run: 16, Failures: 6, Errors: 0, Skipped: 0
+
+## M3 on 51fd698 (M3-naive-overdue-job.patch)
+Tests run: 6, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 19.76 s <<< FAILURE! -- in T-04/05 · D-02 · оба порядка конкурирующих переходов
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.114 s -- in ru.dobryaki.dymsher.ServerTest
+  LifecycleRaceTest.returnBeforeOverdueJob:145->assertLateReturnOutcome:122 expected: <COMPLETED> but was: <OVERDUE>
+  LifecycleRaceTest.returnBeforeOverdueJob:145->assertLateReturnOutcome:122 expected: <COMPLETED> but was: <OVERDUE>
+  LifecycleRaceTest.returnBeforeOverdueJob:145->assertLateReturnOutcome:122 expected: <COMPLETED> but was: <OVERDUE>
+Tests run: 8, Failures: 3, Errors: 0, Skipped: 0
+
+## e8cdb33: same selection gave the same counts; with M3 applied the original ServerTest#simultaneousReturnAndDeadline passed 10 of 10 runs
